@@ -74,11 +74,11 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.set_landscape()
             sheet.hide_gridlines(2)
 
-            margin_header = 0.08
+            margin_header = 0.4 / 2.54
             margin_footer = 0.12
             left_margin = 0.2
             right_margin = 0.2
-            top_margin = 0.2
+            top_margin = 0.8 / 2.54
             bottom_margin = 0.2
 
             sheet.set_margins(left=left_margin, right=right_margin, top=top_margin,bottom= bottom_margin)
