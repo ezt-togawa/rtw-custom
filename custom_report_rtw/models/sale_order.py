@@ -11,6 +11,7 @@ import io
 import json
 from PIL import Image
 from markupsafe import Markup, escape
+from .report_line_blocks import build_report_line_blocks
 
 
 class SaleOrder(models.Model):
@@ -383,7 +384,10 @@ class SaleOrder(models.Model):
             'line': line_svg,
         }
 
-        
+    def report_line_blocks(self, lines):
+        return build_report_line_blocks(lines)
+
+
 class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
 

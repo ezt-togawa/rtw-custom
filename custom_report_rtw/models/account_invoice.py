@@ -4,6 +4,7 @@
 from odoo import fields, models, _
 from datetime import datetime
 from markupsafe import Markup, escape
+from .report_line_blocks import build_report_line_blocks
 
 class AccountInvoiceLine(models.Model):
     _inherit = 'account.move.line'
@@ -34,6 +35,9 @@ class AccountInvoiceLine(models.Model):
 
 class AccountMoveCus(models.Model):
     _inherit = 'account.move'
+
+    def report_line_blocks(self, lines):
+        return build_report_line_blocks(lines)
 
     send_to_company = fields.Char(string="send to company", compute="_compute_send_to")
     send_to_people = fields.Char(string="send to people", compute="_compute_send_to")
