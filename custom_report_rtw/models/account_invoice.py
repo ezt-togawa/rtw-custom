@@ -1,10 +1,11 @@
 # Copyright 2018-2019 Tecnativa - Ernesto Tejeda
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import fields, models, _
+from odoo import api, fields, models, _
 from datetime import datetime
 from markupsafe import Markup, escape
 from .report_line_blocks import build_report_line_blocks
+from .report_bank import get_invoice_bank_lines
 
 class AccountInvoiceLine(models.Model):
     _inherit = 'account.move.line'
@@ -36,8 +37,17 @@ class AccountInvoiceLine(models.Model):
 class AccountMoveCus(models.Model):
     _inherit = 'account.move'
 
+    report_bank_name = fields.Char(compute="_compute_report_bank")
+    report_bank_branch = fields.Char(compute="_compute_report_bank")
+    report_bank_account = fields.Char(compute="_compute_report_bank")
+
     def report_line_blocks(self, lines):
         return build_report_line_blocks(lines)
+
+    @api.depends('invoice_user_id')
+    def _compute_report_bank(self):
+        for move in self:
+            move.report_bank_name, move.report_bank_branch, move.report_bank_account = get_invoice_bank_lines(move.invoice_user_id)
 
     send_to_company = fields.Char(string="send to company", compute="_compute_send_to")
     send_to_people = fields.Char(string="send to people", compute="_compute_send_to")

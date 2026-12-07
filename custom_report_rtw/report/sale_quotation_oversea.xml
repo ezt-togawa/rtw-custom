@@ -61,7 +61,7 @@
                                         <div class="size28 total-price bold">
                                             <span>税込合計</span>
                                             <div style="float:right">
-                                                <span t-field="docs.amount_total" />
+                                                <span t-field="docs.amount_total" />&#160;&#160;
                                             </div>
                                         </div>
                                         <div>税抜定価合計 <div class="float-right">

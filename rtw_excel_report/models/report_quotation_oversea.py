@@ -66,7 +66,7 @@ class ReportMrpExcel(models.AbstractModel):
         format_text_14_border = workbook.add_format({'align': 'left', 'font_name': font_name, 'font_size':14, 'shrink':1, 'bottom':1})
         format_money_bgRed = workbook.add_format({'align': 'left', 'valign': 'vcenter', 'font_name': font_name, 'font_size':16, 'text_wrap':True, 'color':'white','bg_color':'#C00000', 'bold':True})
         format_money_bgRed_right = workbook.add_format({'align': 'right', 'valign': 'vcenter', 'font_name': font_name, 'font_size':16, 'text_wrap':True, 'color':'white','bg_color':'#C00000', 'bold':True})
-        format_money_bgRed_right.set_num_format(num_format_with_symbol)
+        format_money_bgRed_right.set_num_format(num_format_with_symbol + '_ ')
 
         format_date = workbook.add_format({'align': 'right', 'valign': 'vcenter', 'text_wrap':True, 'num_format': 'yyyy-mm-dd', 'font_name': font_name, 'font_size':10})
         format_address = workbook.add_format({'align': 'left', 'valign': 'top', 'text_wrap':True,  'font_name': font_name, 'font_size':10.5})
@@ -148,7 +148,7 @@ class ReportMrpExcel(models.AbstractModel):
             
             sheet.set_row(0, 17)
             
-            sheet.set_row(1, 46)
+            sheet.set_row(1, 34)
             sheet.set_row(2, 17)
             sheet.set_row(3, 17)
             sheet.set_row(4, 17)
@@ -165,7 +165,6 @@ class ReportMrpExcel(models.AbstractModel):
 
             name_title_end_col = 2  # 宛名・件名の縮小/下線を揃える幅(全角19文字くらい相当)
 
-            sheet.insert_image(1, 0, "logo", {'image_data': img_io_R, 'x_offset': 5, 'y_offset': 1})
             sheet.insert_image(1, 11, "logo2", {'image_data': img_io_ritzwell})
 
             # y,x

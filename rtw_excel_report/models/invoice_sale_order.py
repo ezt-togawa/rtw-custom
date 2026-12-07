@@ -89,7 +89,7 @@ class ReportMrpExcel(models.AbstractModel):
         format_text_14_border = workbook.add_format({'align': 'left','font_name': font_name, 'font_size':14, 'shrink':1, 'bottom':1})
         format_money_bgRed = workbook.add_format({'align': 'left', 'valign': 'vcenter', 'font_name': font_name, 'font_size':14, 'text_wrap':True, 'color':'white', 'bg_color':'#C00000'})
         format_money_bgRed_right = workbook.add_format({'align': 'right', 'valign': 'vcenter', 'font_name': font_name, 'font_size':14, 'text_wrap':True, 'color':'white', 'bg_color':'#C00000'})
-        format_money_bgRed_right.set_num_format(num_format_with_symbol)
+        format_money_bgRed_right.set_num_format(num_format_with_symbol + '_ ')
         format_date = workbook.add_format({'align': 'right', 'valign': 'vcenter', 'text_wrap':True, 'num_format': 'yyyy-mm-dd', 'font_name': font_name, 'font_size':10})
         format_address = workbook.add_format({'align': 'left', 'valign': 'top', 'text_wrap':True, 'font_name': font_name, 'font_size':10.5})
         format_table = workbook.add_format({'align': 'center', 'valign': 'vcenter', 'bg_color': '#999999', 'font_name': font_name, 'font_size':11, 'color':'white', 'bold':True})
@@ -164,7 +164,7 @@ class ReportMrpExcel(models.AbstractModel):
 
             sheet.set_row(0, 17)
 
-            sheet.set_row(1, 46)
+            sheet.set_row(1, 34)
             sheet.set_row(2, 17)
             sheet.set_row(3, 17)
             sheet.set_row(4, 17)
@@ -180,12 +180,11 @@ class ReportMrpExcel(models.AbstractModel):
 
             name_title_end_col = 2  # 宛名・件名の縮小/下線を揃える幅(全角19文字くらい相当)
 
-            sheet.insert_image(1, 0, "logo", {'image_data': img_io_R, 'x_offset': 5, 'y_offset': 1})
             sheet.insert_image(1, 11, "logo2", {'image_data': img_io_ritzwell})
             sheet.insert_image(2, 10, "stamp", {'image_data': img_io_stamp_signature, 'x_offset': 160, 'y_offset': 0})
 
             # y,x
-            sheet.write(1, 1, _("御請求書"), format_sheet_title)
+            sheet.write(1, 1, "《 " + _("御請求書") + " 》", format_sheet_title)
             if so.send_to_company_invoice_sale and so.send_to_people_invoice_sale:
                 sheet.merge_range(2, 0, 2, name_title_end_col, so.send_to_company_invoice_sale, format_name_company_no_border)
                 sheet.merge_range(3, 0, 3, name_title_end_col, so.send_to_people_invoice_sale, format_name_people)
@@ -207,9 +206,9 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.write(2, 5, _("お支払期限"), format_text_right_2)
             sheet.write(3, 5, _("お支払内容"), format_text_right_2)
             sheet.write(4, 5, _("お振込先"), format_text_right_2)
-            sheet.write(4, 6, so.sale_order_bank_name if so.sale_order_bank_name else '', format_text)
-            sheet.write(5, 6, so.sale_order_bank_branch if so.sale_order_bank_branch else '', format_text)
-            sheet.write(6, 6, so.sale_order_number_account if so.sale_order_number_account else '', format_text)
+            sheet.write(4, 6, so.sale_order_bank_name or '', format_text)
+            sheet.write(5, 6, so.sale_order_bank_branch or '', format_text)
+            sheet.write(6, 6, so.sale_order_number_account or '', format_text)
 
             sheet.write(7, 5, _("納品日"), format_text_right_2)
             sheet.write(8, 5, _("納品場所"), format_text_right_2)

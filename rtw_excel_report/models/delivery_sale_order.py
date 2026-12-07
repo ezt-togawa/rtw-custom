@@ -40,15 +40,15 @@ class ReportMrpExcel(models.AbstractModel):
         img_ritzwell.save(img_io_ritzwell, 'PNG')
         img_io_ritzwell.seek(0)
         # different format  width font 
-        format_sheet_title = workbook.add_format({ 'align': 'left','valign': 'bottom','font_size':18,'font_name': font_name})
-        format_name_company = workbook.add_format({'align': 'right','font_name': font_name,'font_size':14, 'text_wrap':True})
-        format_tel_fax = workbook.add_format({'align': 'left','font_name': font_name,'font_size':12})
-        format_text = workbook.add_format({'align': 'left','font_name': font_name,'font_size':11})
-        format_text_right = workbook.add_format({'align': 'right','font_name': font_name,'font_size':11})
+        format_sheet_title = workbook.add_format({ 'align': 'left','valign': 'vcenter','font_size':18,'font_name': font_name})
+        format_name_company = workbook.add_format({'align': 'left','valign': 'vcenter','font_name': font_name,'font_size':14})
+        format_tel_fax = workbook.add_format({'align': 'left','valign': 'vcenter','font_name': font_name,'font_size':12,'bottom':1})
         format_text_12 = workbook.add_format({'align': 'left','font_name': font_name,'font_size':12})
-        format_text_12_shrink = workbook.add_format({'align': 'left','font_name': font_name,'font_size':12,'shrink':1})
+        format_text_11 = workbook.add_format({'align': 'left','font_name': font_name,'font_size':11})
         format_text_13 = workbook.add_format({'align': 'left','font_name': font_name,'font_size':13})
         format_text_14 = workbook.add_format({'align': 'left','font_name': font_name,'font_size':14})
+        format_text_12_large = workbook.add_format({'align': 'left','font_name': font_name,'font_size':12})
+        format_text_12_shrink = workbook.add_format({'align': 'left','font_name': font_name,'font_size':12,'shrink':1})
         format_text_14_shrink = workbook.add_format({'align': 'left','font_name': font_name,'font_size':14,'shrink':1})
         format_note = workbook.add_format({'align': 'left', 'valign': 'top', 'text_wrap':True, 'font_name': font_name, 'font_size':10})
         
@@ -112,14 +112,11 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.set_column("O:O", width=24, cell_format=font_family) 
             sheet.set_column("P:Z", None, cell_format=font_family) 
             
-            sheet.set_row(1, 35)
-            sheet.set_row(2, 17)
-            sheet.set_row(3, 17)
-            sheet.set_row(5, 15)
-            sheet.set_row(6, 15)
-            sheet.set_row(7, 15)
-            sheet.set_row(8, 14)
-            sheet.set_row(9, 12)
+            sheet.set_row(1, 40)
+            sheet.set_row(2, 20)
+            sheet.set_row(3, 20)
+            sheet.set_row(4, 8)
+            sheet.set_row(10, 8)
             sheet.set_row(14, 7)
             sheet.set_row(15, 0)
             sheet.set_row(16, 0)
@@ -128,44 +125,43 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.set_row(19, 0)
             sheet.set_row(20, 32)
             
-            sheet.insert_image(0, 0, "logo", {'image_data': img_io_R})
             sheet.insert_image(1, 13, "logo2", {'image_data': img_io_ritzwell, 'y_offset': 2})
             
             # y,x
-            sheet.write(1, 1, _("配送依頼書"), format_sheet_title)
+            sheet.write(1, 1, "《 " + _("配送依頼書") + " 》", format_sheet_title)
             
-            sheet.merge_range(1, 2, 1, 3, so.dear_to_delivery if so.dear_to_delivery else '', format_name_company)
+            sheet.write(2, 0, so.dear_to_delivery if so.dear_to_delivery else '', format_name_company)
             
-            sheet.write(2, 2,  "  " + so.send_to_tel_fax if so.send_to_tel_fax else '', format_tel_fax)
+            if so.send_to_tel_fax:
+                sheet.merge_range(3, 0, 3, 3, so.send_to_tel_fax.replace('/FAX:', ' / FAX:'), format_tel_fax)
             
-            sheet.write(2, 0,  _("発注番号"), format_text)
-            sheet.write(2, 1, so.name if so.name else "", format_text_13)
-            sheet.write(3, 0, _("入荷日"), format_text)
-            sheet.write(3, 1, so.sale_order_warehouse_arrive_date if so.sale_order_warehouse_arrive_date else "", format_text_13)
+            sheet.write(5, 0,  _("発注番号"), format_text_13)
+            sheet.write(5, 1, so.name if so.name else "", format_text_13)
+            sheet.write(6, 0, _("入荷日"), format_text_13)
+            sheet.write(6, 1, so.sale_order_warehouse_arrive_date if so.sale_order_warehouse_arrive_date else "", format_text_13)
             
-            sheet.write(5, 0, _("搬入設置日"), format_text_12)
-            sheet.write(5, 1, so.sale_order_preferred_delivery_date if so.sale_order_preferred_delivery_date else "", format_text_12)
-            sheet.write(6, 0, _("時間"), format_text_12)
-            sheet.write(6, 1, so.time_text if so.time_text else "", format_text_12)
+            sheet.write(8, 0, _("搬入設置日"), format_text_12_large)
+            sheet.write(8, 1, so.sale_order_preferred_delivery_date if so.sale_order_preferred_delivery_date else "", format_text_12_large)
+            sheet.write(9, 0, _("時間"), format_text_12_large)
+            sheet.write(9, 1, so.time_text if so.time_text else "", format_text_12_large)
             
-            sheet.write(8, 0, _("お届け先（物件名）"), format_text_12_shrink)
-            sheet.write(8, 1, so.title if so.title else "", format_text)
-            sheet.write(9, 1, so.sale_order_partner_info  if so.sale_order_partner_info else "", format_text)
+            sheet.write(5, 3, _("お届け先（物件名）") + ":", format_text_12_shrink)
+            sheet.write(5, 4, so.title if so.title else "", format_text_11)
+            sheet.write(6, 4, so.sale_order_partner_info  if so.sale_order_partner_info else "", format_text_11)
             
-            sheet.write(11, 0, _("郵便番号："), format_text_14) 
-            sheet.write(11, 1, ("〒 " + so.forwarding_address_zip )if so.forwarding_address_zip else "", format_text_14) 
-
-            sheet.write(11, 4, _("備考："), format_text_right)
-            sheet.merge_range(11, 5,13, 8,so.sale_order_shipping_notes[:120] if so.sale_order_shipping_notes else "", format_note) 
+            sheet.write(7, 3, _("郵便番号："), format_text_14) 
+            sheet.write(7, 4, ("〒 " + so.forwarding_address_zip )if so.forwarding_address_zip else "", format_text_14) 
             
-            sheet.write(12, 0, _("住    所："), format_text_14) 
-            sheet.merge_range(12, 1, 12, 3, ("〒 " + so.forwarding_address )if so.forwarding_address else "", format_text_14_shrink)
+            sheet.write(8, 3, _("住    所："), format_text_14) 
+            sheet.merge_range(8, 4, 8, 8, ("〒 " + so.forwarding_address )if so.forwarding_address else "", format_text_14_shrink)
             
-            sheet.write(12, 12, _("搬入費用："), format_text_12)
+            sheet.write(9, 3, _("立 会 人："), format_text_14)
+            sheet.write(9, 4, so.sale_witness_name_phone if so.sale_witness_name_phone else "", format_text_14)
             
-            sheet.write(13, 0, _("立 会 人："), format_text_14)
+            sheet.write(11, 3, _("備考："), format_text_11)
+            sheet.merge_range(11, 4, 13, 8, so.sale_order_shipping_notes[:120] if so.sale_order_shipping_notes else "", format_note) 
             
-            sheet.write(13, 1, so.sale_witness_name_phone if so.sale_witness_name_phone else "", format_text_14)
+            sheet.write(11, 13, _("搬入費用："), format_text_12)
             
             sheet.merge_range(2, 13, 9, 14, so.sale_order_hr_employee if so.sale_order_hr_employee else '' , format_address) 
 

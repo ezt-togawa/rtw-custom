@@ -71,7 +71,7 @@
                                         <div class="size28 total-price bold">
                                             <span>税込合計</span>
                                             <div style="float:right">
-                                                <span t-field="docs.amount_total" />
+                                                <span t-field="docs.amount_total" />&#160;&#160;
                                             </div>
                                         </div>
                                     </div>
@@ -87,9 +87,9 @@
                                     <div class="d-flex">
                                         <div class="title_pdf" style="white-space:nowrap;"> お振込先 : </div>
                                         <div>
-                                            <div>西日本シティ銀行 （0190）</div>
-                                            <div>筑紫通 （ﾁｸｼﾄﾞｵﾘ） 支店 （714）</div>
-                                            <div>（普）0272585</div>
+                                            <div t-esc="docs.report_bank_name" />
+                                            <div t-esc="docs.report_bank_branch" />
+                                            <div t-esc="docs.report_bank_account" />
                                         </div>
                                     </div>
                                     <div>

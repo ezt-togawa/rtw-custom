@@ -141,7 +141,7 @@ class ReportMrpExcel(models.AbstractModel):
             
             sheet.set_row(0, 17)
             
-            sheet.set_row(1, 46)
+            sheet.set_row(1, 34)
             sheet.set_row(2, 17)
             sheet.set_row(3, 17)
             sheet.set_row(4, 17)
@@ -155,11 +155,10 @@ class ReportMrpExcel(models.AbstractModel):
 
             name_title_end_col = 2  # 宛名・件名の縮小/下線を揃える幅(全角19文字くらい相当)
 
-            sheet.insert_image(1, 0, "logo", {'image_data': img_io_R, 'x_offset': 5, 'y_offset': 1})
             sheet.insert_image(1, 11, "logo2", {'image_data': img_io_ritzwell})
 
             # y,x
-            sheet.write(1, 1, _("単価御見積書"), format_sheet_title)
+            sheet.write(1, 1, "《 " + _("単価御見積書") + " 》", format_sheet_title)
 
             if so.send_to_company and so.send_to_people:
                 sheet.merge_range(2, 0, 2, name_title_end_col, so.send_to_company, format_name_company_no_border)

@@ -156,6 +156,7 @@ class ReportMrpExcel(models.AbstractModel):
                 sheet.set_column("L:Z", None, cell_format=font_family)
 
                 sheet.set_row(0, 18)
+                sheet.set_row(1, 30)
                 sheet.set_row(5, 18)
                 sheet.set_row(6, 18)
                 sheet.set_row(8, 18)
@@ -164,11 +165,10 @@ class ReportMrpExcel(models.AbstractModel):
                 sheet.set_row(13, 18)
                 sheet.set_row(17, 32)
 
-                sheet.insert_image(0, 0, "logo", {'image_data': img_io_R, 'x_offset': 5, 'y_offset': 1})
                 sheet.insert_image(1, 9, "logo2", {'image_data': img_io_ritzwell})
 
                 # y,x
-                sheet.write(1, 1, _("発注書"), format_sheet_title)
+                sheet.write(1, 1, "《 " + _("発注書") + " 》", format_sheet_title)
                 sheet.write(5, 0, _("発注番号"), format_text)
                 sheet.write(5, 1, mrp.sale_reference if mrp.sale_reference else mrp.name, format_text_14)
                 sheet.merge_range(3, 3, 3, 6, mrp.resend_so if mrp.resend_so else "", format_resend_so)
@@ -341,6 +341,7 @@ class ReportMrpExcel(models.AbstractModel):
                 sheet.set_column("L:Z", None, cell_format=font_family)
 
                 sheet.set_row(0, 18)
+                sheet.set_row(1, 30)
                 sheet.set_row(5, 18)
                 sheet.set_row(6, 18)
                 sheet.set_row(8, 18)
@@ -349,7 +350,6 @@ class ReportMrpExcel(models.AbstractModel):
                 sheet.set_row(13, 18)
                 sheet.set_row(17, 32)
 
-                sheet.insert_image(0, 0, "logo", {'image_data': img_io_R, 'x_offset': 5, 'y_offset': 1})
                 sheet.insert_image(1, 9, "logo2", {'image_data': img_io_ritzwell})
 
                 # y,x
@@ -361,7 +361,7 @@ class ReportMrpExcel(models.AbstractModel):
                         'x_scale': 0.6,
                         'y_scale': 0.6,
                     })
-                sheet.write(1, 1, _("検品発注書"), format_sheet_title)
+                sheet.write(1, 1, "《 " + _("検品発注書") + " 》", format_sheet_title)
                 sheet.write(5, 0, _("発注番号"), format_text)
                 sheet.write(5, 1, mrp.sale_reference if mrp.sale_reference else mrp.name, format_text_14)
                 sheet.write(6, 0, _("配達希望日"), format_text)

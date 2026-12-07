@@ -1,7 +1,7 @@
 # Copyright 2018-2019 Tecnativa - Ernesto Tejeda
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import fields, models, _
+from odoo import api, fields, models, _
 import math
 from datetime import datetime
 import base64
@@ -12,11 +12,15 @@ import json
 from PIL import Image
 from markupsafe import Markup, escape
 from .report_line_blocks import build_report_line_blocks
+from .report_bank import get_invoice_bank_lines
 
 
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
     so_title = fields.Char(string="title")
+    report_bank_name = fields.Char(compute="_compute_report_bank")
+    report_bank_branch = fields.Char(compute="_compute_report_bank")
+    report_bank_account = fields.Char(compute="_compute_report_bank")
     calculate_planned_date = fields.Date(string="planned date" , compute="_compute_calculate_planned_date")
     so_work_days = fields.Char(string="planned date" , compute="_compute_so_work_days")
     hr_employee_company = fields.Char(string="hr employee company" , compute="_compute_hr_employee")
@@ -386,6 +390,12 @@ class SaleOrder(models.Model):
 
     def report_line_blocks(self, lines):
         return build_report_line_blocks(lines)
+
+    @api.depends('user_id', 'opportunity_id.user_id')
+    def _compute_report_bank(self):
+        for so in self:
+            user = so.opportunity_id.user_id or so.user_id
+            so.report_bank_name, so.report_bank_branch, so.report_bank_account = get_invoice_bank_lines(user)
 
 
 class SaleOrderLine(models.Model):
