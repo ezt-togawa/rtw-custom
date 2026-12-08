@@ -20,7 +20,7 @@
     'version': '1.0',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'sale', 'mrp', 'mrp_production_back_to_draft', 'sale_stock'],
+    'depends': ['base', 'sale', 'mrp', 'mrp_production_back_to_draft', 'sale_stock', 'sale_order_create_mrp_workorder'],
 
     # always loaded
     'data': [

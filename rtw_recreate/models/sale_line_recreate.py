@@ -132,6 +132,11 @@ class sale_line_recreate(models.Model):
         if original_date_planned:
             line.write({'date_planned': original_date_planned})
 
+        line.env['mrp.production'].search([
+            ('origin_sale_line_id', '=', line.id),
+            ('state', '!=', 'cancel'),
+        ])._add_inspection_workorder()
+
         # =========================================================================
         # 既存の「write」メソッドをダミーキックして、各種日付を新MOに伝播させる
         # =========================================================================
