@@ -71,7 +71,7 @@
                                         <div class="size28 total-price bold">
                                             <span>税込合計</span>
                                             <div style="float:right">
-                                                <span t-field="docs.amount_total" />
+                                                <span t-field="docs.amount_total" />&#160;&#160;
                                             </div>
                                         </div>
                                     </div>
@@ -87,9 +87,9 @@
                                     <div class="d-flex">
                                         <div class="title_pdf" style="white-space:nowrap;"> お振込先 : </div>
                                         <div>
-                                            <div>西日本シティ銀行 （0190）</div>
-                                            <div>筑紫通 （ﾁｸｼﾄﾞｵﾘ） 支店 （714）</div>
-                                            <div>（普）0272585</div>
+                                            <div t-esc="docs.report_bank_name" />
+                                            <div t-esc="docs.report_bank_branch" />
+                                            <div t-esc="docs.report_bank_account" />
                                         </div>
                                     </div>
                                     <div>
@@ -149,15 +149,13 @@
                                 </div>
                             </div>
                         </div>
-                        <table class="table">
+                        <style>.quotation-block td { border-top: 0 !important; }</style>
+<table class="table">
                             <t t-set="number" t-value="0" />
                             <t t-set="current_sale_order" t-value="False" />
                             <t t-set="sale_order_counter" t-value="0" />
-                            <t t-foreach="docs.account_move_line" t-as="l" t-groupby="10"
-                                t-att-last="last">
-                                <t t-set="total_listprice"
-                                    t-value="total_listprice + l.price_unit * l.quantity" />
-                                <t t-if="l_index == 0">
+                            <t t-foreach="docs.report_line_blocks(docs.account_move_line)" t-as="block">
+<t t-if="block_index == 0">
                                     <thead>
                                         <tr class="table-title bold"
                                             style="font-size:13px;background-color:#999999">
@@ -172,20 +170,23 @@
                                         </tr>
                                     </thead>
                                 </t>
-                                <tbody class="invoice_tbody">
+                                <tbody class="invoice_tbody" style="border-top:0;"><tr style="page-break-inside: avoid;"><td colspan="8" style="padding:0; border:0;"><table class="quotation-block" style="width:100%; table-layout:fixed; border-collapse:collapse; margin:0;"><colgroup><col style="width:1%;" /><col style="width:30%;" /><col style="width:30%;" /><col style="width:5%;" /><col style="width:8%;" /><col style="width:6%;" /><col style="width:10%;" /><col style="width:10%;" /></colgroup>
+<t t-foreach="block" t-as="l">
+<t t-set="total_listprice" t-value="total_listprice + l.price_unit * l.quantity" />
+
                                     <t
                                         t-if="l.display_type =='line_note' or l.display_type =='line_section'">
-                                        <tr class="size15 table-border-bottom-auto">
+                                        <tr class="size15 table-border-bottom-auto" style="border-bottom-width:2px;">
                                             <t t-if="l.display_type =='line_note'">
                                                 <td class="text-center size12"></td>
-                                                <td class="size11" colspan="9"
+                                                <td class="size11" colspan="7"
                                                     style="padding: 6px 0px;">
                                                     <span t-field="l.name" />
                                                 </td>
                                             </t>
                                             <t t-elif="l.display_type =='line_section'">
                                                 <td class="bg-section"></td>
-                                                <td class="size11 bg-section" colspan="9"
+                                                <td class="size11 bg-section" colspan="7"
                                                     style="padding: 6px 0px;">
                                                     <span t-field="l.name" />
                                                 </td>
@@ -193,7 +194,7 @@
                                         </tr>
                                     </t>
                                     <t t-else="">
-                                        <tr class="size15 table-border-bottom">
+                                        <tr class="size15 table-border-bottom" style="border-bottom-width:2px;">
                                             <t>
                                                 <td class="text-center" style="font-size:16px;">
                                                     <t t-if="docs.invoice_origin and ',' in docs.invoice_origin and l.sale_line_ids and l.sale_line_ids[0].order_id">
@@ -279,7 +280,7 @@
                                             </t>
                                         </tr>
                                     </t>
-                                </tbody>
+                                </t></table></td></tr></tbody>
                             </t>
                         </table>
                         <div style="page-break-inside: avoid;">

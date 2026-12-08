@@ -65,7 +65,7 @@ class ReportMrpExcel(models.AbstractModel):
         format_text_14_border = workbook.add_format({'align': 'left', 'font_name': font_name, 'font_size':14, 'shrink':1, 'bottom':1})
         format_money_bgRed = workbook.add_format({'align': 'left', 'valign': 'vcenter', 'font_name': font_name, 'font_size':16, 'text_wrap':True, 'color':'white','bg_color':'#C00000', 'bold':True})
         format_money_bgRed_right = workbook.add_format({'align': 'right', 'valign': 'vcenter', 'font_name': font_name, 'font_size':16, 'text_wrap':True, 'color':'white','bg_color':'#C00000', 'bold':True})
-        format_money_bgRed_right.set_num_format(num_format_with_symbol)
+        format_money_bgRed_right.set_num_format(num_format_with_symbol + '_ ')
 
         format_date = workbook.add_format({'align': 'right', 'valign': 'vcenter', 'text_wrap':True, 'num_format': 'yyyy-mm-dd', 'font_name': font_name, 'font_size':10})
         format_address = workbook.add_format({'align': 'left', 'valign': 'top', 'text_wrap':True,  'font_name': font_name, 'font_size':10.5})
@@ -97,10 +97,15 @@ class ReportMrpExcel(models.AbstractModel):
         format_lines_14_top = workbook.add_format({'align': 'right', 'valign': 'vcenter', 'text_wrap':True, 'font_name': font_name, 'font_size':12,'bottom':1,'top':1})
         format_lines_14_top.set_num_format(num_format_trailing_0)
 
+        format_data_text = workbook.add_format({'align': 'left', 'valign': 'top', 'text_wrap': True, 'font_name': font_name})
+        format_data_number = workbook.add_format({'align': 'right', 'valign': 'top', 'font_name': font_name, 'num_format': num_format_trailing_0})
+        format_data_money = workbook.add_format({'align': 'right', 'valign': 'top', 'font_name': font_name, 'num_format': num_format_with_symbol})
+
         #create sheet
         for index,so in enumerate(so_data):
             sheet_name = f"{so.name}" 
             sheet= workbook.add_worksheet(sheet_name)
+            sheet_list_data = workbook.add_worksheet(_("データ"))
             sheet_data= workbook.add_worksheet("data")
             sheet_data.hide()
             
@@ -109,11 +114,11 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.hide_gridlines(2)
             # sheet.set_print_scale(66)
             
-            margin_header = 0.08
+            margin_header = 0.4 / 2.54
             margin_footer = 0.12
             left_margin = 0.2
             right_margin = 0.2
-            top_margin = 0.2
+            top_margin = 0.8 / 2.54
             bottom_margin = 0.2
             sheet.set_margins(left=left_margin, right=right_margin, top=top_margin,bottom= bottom_margin)
             sheet.set_header(f'{"&"}R No．{so.name if so.name else ""}', margin=margin_header)
@@ -145,7 +150,9 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.set_column("M:M", width=14.5,cell_format=font_family) 
             sheet.set_column("N:Z", None,cell_format=font_family) 
             
-            sheet.set_row(1, 46)
+            sheet.set_row(0, 17)
+            
+            sheet.set_row(1, 34)
             sheet.set_row(2, 17)
             sheet.set_row(3, 17)
             sheet.set_row(4, 17)
@@ -162,11 +169,10 @@ class ReportMrpExcel(models.AbstractModel):
             
             name_title_end_col = 2  # 宛名・件名の縮小/下線を揃える幅(全角19文字くらい相当)
 
-            sheet.insert_image(1, 0, "logo", {'image_data': img_io_R, 'x_offset': 5, 'y_offset': 1})
             sheet.insert_image(1, 11, "logo2", {'image_data': img_io_ritzwell})
             
             # y,x
-            sheet.write(1, 1, _("御見積書"), format_sheet_title) 
+            sheet.write(1, 1, "《 " + _("御見積書") + " 》", format_sheet_title) 
             if so.send_to_company and so.send_to_people:
                 sheet.merge_range(2, 0, 2, name_title_end_col, so.send_to_company, format_name_company_no_border)
                 sheet.merge_range(3, 0, 3, name_title_end_col, so.send_to_people, format_name_people)
@@ -223,6 +229,36 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.write(15, 12, _("販売⾦額"), format_table_right)
 
             sheet.print_area('A1:M16')
+
+            # 個別見積書へ展開するための「データ」シート（見出しなし・値のみ）
+            sheet_list_data.set_column("A:B", 30)
+            sheet_list_data.set_column("C:C", 20)
+            sheet_list_data.set_column("D:D", 14)
+            sheet_list_data.set_column("E:E", 20)
+            sheet_list_data.set_column("F:I", 14)
+            sheet_list_data.set_column("J:J", 40)
+            for col, value in enumerate([so.title or '', so.preferred_delivery_period or '', so.workday_id.name or '']):
+                sheet_list_data.write(0, col, value, format_data_text)
+            for col, value in enumerate([so.amount_untaxed, so.amount_tax, so.amount_total, so.sale_order_total_list_price], start=3):
+                sheet_list_data.write(0, col, value, format_data_money)
+            data_row = 1
+            for line in so.order_line.filtered(lambda x: not x.is_pack_outside and not x.display_type):
+                spec = "\n".join(attr.strip() for attr in (line.sale_order_product_attr_all or '').split(',') if attr.strip())
+                sheet_list_data.write(data_row, 0, (line.sale_order_line_name_pdf or '').strip(), format_data_text)
+                sheet_list_data.write(data_row, 1, line.sale_order_line_summary_pdf or '', format_data_text)
+                sheet_list_data.write(data_row, 2, line.sale_line_product_no_delivery or '', format_data_text)
+                sheet_list_data.write(data_row, 4, line.product_size or '', format_data_text)
+                if line.is_tax_excluded_product:
+                    for col in (3, 5, 6, 7):
+                        sheet_list_data.write_blank(data_row, col, None, format_data_text)
+                else:
+                    sheet_list_data.write(data_row, 3, line.product_uom_qty or 0, format_data_number)
+                    sheet_list_data.write(data_row, 5, line.price_unit or 0, format_data_money)
+                    sheet_list_data.write(data_row, 6, line.call_rate or 0, format_data_number)
+                    sheet_list_data.write(data_row, 7, line.price_reduce or 0, format_data_money)
+                sheet_list_data.write(data_row, 8, line.price_subtotal or 0, format_data_money)
+                sheet_list_data.write(data_row, 9, spec, format_data_text)
+                data_row += 1
 
             if so.order_line:
                 row = 16

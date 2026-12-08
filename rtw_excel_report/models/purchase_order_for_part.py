@@ -127,7 +127,7 @@ class ReportMrpExcel(models.AbstractModel):
         sheet.set_column("N:N", width=14.5, cell_format=font_family) 
         sheet.set_column("O:Z", None, cell_format=font_family) 
         
-        sheet.set_row(1, 46)
+        sheet.set_row(1, 34)
         sheet.set_row(2, 17)
         sheet.set_row(3, 17)
         sheet.set_row(5, 15)
@@ -139,7 +139,6 @@ class ReportMrpExcel(models.AbstractModel):
         sheet.set_row(12, 24)
         sheet.set_row(13, 22)
         
-        sheet.insert_image(1, 0, "logo", {'image_data': img_io_R, 'x_offset': 5, 'y_offset': 1})
         sheet.insert_image(1, 12, "logo2", {'image_data': img_io_ritzwell})
         
         langJP = False
@@ -148,7 +147,7 @@ class ReportMrpExcel(models.AbstractModel):
         
         for po in purchase_order[0]:
         #     # y,x
-            sheet.write(1, 1, _("発注書(部材用)"), format_sheet_title)
+            sheet.write(1, 1, "《 " + _("発注書(部材用)") + " 》", format_sheet_title)
             sheet.write(1, 3, po.purchase_order_company , format_sheet_partner)
             
         #     sheet.merge_range(2, 0,3,2,  po.dear_to if po.dear_to else '', format_name_company)

@@ -35,7 +35,7 @@ class StockPickingDelivery(models.AbstractModel):
         img_io_ritzwell.seek(0)
 
         # different format  width font 
-        format_sheet_title = workbook.add_format({ 'align': 'left','valign': 'bottom','font_size':18,'font_name': font_name})
+        format_sheet_title = workbook.add_format({ 'align': 'left','valign': 'vcenter','font_size':18,'font_name': font_name})
         format_name_company = workbook.add_format({'align': 'right','font_name': font_name,'font_size':14, 'text_wrap':True})
         format_tel_fax = workbook.add_format({'align': 'left','font_name': font_name,'font_size':14})
         format_text = workbook.add_format({'align': 'left','font_name': font_name,'font_size':11})
@@ -98,7 +98,7 @@ class StockPickingDelivery(models.AbstractModel):
             sheet.set_column("O:O", width=24, cell_format=font_family) 
             sheet.set_column("P:Z", None, cell_format=font_family) 
             
-            sheet.set_row(1, 35)
+            sheet.set_row(1, 34)
             sheet.set_row(2, 17)
             sheet.set_row(3, 17)
             sheet.set_row(5, 15)
@@ -114,11 +114,10 @@ class StockPickingDelivery(models.AbstractModel):
             sheet.set_row(19, 0)
             sheet.set_row(20,32)
             
-            sheet.insert_image(0, 0, "logo", {'image_data': img_io_R})
             sheet.insert_image(1, 13, "logo2", {'image_data': img_io_ritzwell, 'y_offset': 2})
             
             # y,x
-            sheet.write(1, 1, _("配送依頼書"), format_sheet_title) 
+            sheet.write(1, 1, "《 " + _("配送依頼書") + " 》", format_sheet_title) 
             
             sheet.merge_range(1, 2, 1, 3, so.sale_orders.dear_to_delivery if so.sale_orders.dear_to_delivery else '', format_name_company)
             sheet.write(1, 4, "  " + so.sale_orders.send_to_tel_fax if so.sale_orders.send_to_tel_fax else '', format_tel_fax)

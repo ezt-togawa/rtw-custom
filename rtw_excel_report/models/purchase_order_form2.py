@@ -59,7 +59,7 @@ class ReportMrpExcel(models.AbstractModel):
         format_text_14_border = workbook.add_format({'align': 'left','font_name': font_name,'font_size':14,'shrink':1,'bottom':1})
         format_money_bgRed = workbook.add_format({'align': 'left','valign': 'vcenter','font_name': font_name,'font_size':14, 'text_wrap':True,'color':'white','bg_color':'#C00000'})
         format_money_bgRed_right = workbook.add_format({'align': 'right','valign': 'vcenter','font_name': font_name,'font_size':14, 'text_wrap':True,'color':'white','bg_color':'#C00000'})
-        format_money_bgRed_right.set_num_format(num_format_with_symbol)
+        format_money_bgRed_right.set_num_format(num_format_with_symbol + '_ ')
 
         format_date = workbook.add_format({'align': 'right','valign': 'vcenter','num_format': 'yyyy-mm-dd', 'font_name': font_name,'font_size':10})
     
@@ -102,11 +102,11 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.hide_gridlines(2)
             # sheet.set_print_scale(63)
 
-            margin_header = 0.08
+            margin_header = 0.4 / 2.54
             margin_footer = 0.12
             left_margin = 0.2
             right_margin = 0.2
-            top_margin = 0.2
+            top_margin = 0.8 / 2.54
             bottom_margin = 0.2
             sheet.set_margins(left=left_margin, right=right_margin, top=top_margin,bottom= bottom_margin)
             sheet.set_header(f'{"&"}R No．{so.name if so.name else ""}', margin=margin_header)
@@ -140,7 +140,9 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.set_column("O:O", width=1.6,cell_format=font_family) 
             sheet.set_column("P:Z", None,cell_format=font_family) 
             
-            sheet.set_row(1, 46)
+            sheet.set_row(0, 17)
+            
+            sheet.set_row(1, 34)
             sheet.set_row(2, 17)
             sheet.set_row(3, 17)
             sheet.set_row(4, 17)
@@ -159,10 +161,9 @@ class ReportMrpExcel(models.AbstractModel):
 
             name_title_end_col = 2  # 宛先・件名の縮小/下線を揃える幅(report_quotation.pyに合わせる)
 
-            sheet.insert_image(1, 0, "logo", {'image_data': img_io_R, 'x_offset': 5, 'y_offset': 1})
 
             # y,x
-            sheet.write(1, 1, _("注文書"), format_sheet_title)
+            sheet.write(1, 1, "《 " + _("注文書") + " 》", format_sheet_title)
 
             sheet.merge_range(2, 0, 2, name_title_end_col, _("株式会社リッツウェル 宛"), format_text_14)
             # sheet.write(3, 0, so.sale_order_ritzwell_staff if so.sale_order_ritzwell_staff else '', format_text_14)

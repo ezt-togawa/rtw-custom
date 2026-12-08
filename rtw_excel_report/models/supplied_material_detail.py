@@ -1,8 +1,5 @@
 from odoo import models, _
 from datetime import datetime 
-from odoo.modules.module import get_module_resource
-from io import BytesIO
-from PIL import Image as PILImage
 import math
 
 class productSpec(models.AbstractModel):
@@ -64,15 +61,6 @@ class productSpec(models.AbstractModel):
         phone = ""
         responsible = ""
 
-        image_logo = get_module_resource('rtw_excel_report', 'img', 'logo.png')
-        img = PILImage.open(image_logo)
-        img = img.convert('RGB')
-        img = img.resize((35, 40))
-        img_io = BytesIO()
-        img.save(img_io, 'PNG')
-        img_io.seek(2)
-        sheet.insert_image(5, 5, "logo", {'image_data': img_io})
-        
         login_user_name = self.env.user
         if login_user_name.partner_id.state_id.name:
             address += login_user_name.partner_id.state_id.name + " "
