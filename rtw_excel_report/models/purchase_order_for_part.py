@@ -147,7 +147,7 @@ class ReportMrpExcel(models.AbstractModel):
         
         for po in purchase_order[0]:
         #     # y,x
-            sheet.write(1, 1, "《 " + _("発注書(部材用)") + " 》", format_sheet_title)
+            sheet.write(1, 0, "《 " + _("発注書(部材用)") + " 》", format_sheet_title)
             sheet.write(1, 3, po.purchase_order_company , format_sheet_partner)
             
         #     sheet.merge_range(2, 0,3,2,  po.dear_to if po.dear_to else '', format_name_company)

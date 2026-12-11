@@ -117,7 +117,7 @@ class StockPickingDelivery(models.AbstractModel):
             sheet.insert_image(1, 13, "logo2", {'image_data': img_io_ritzwell, 'y_offset': 2})
             
             # y,x
-            sheet.write(1, 1, "《 " + _("配送依頼書") + " 》", format_sheet_title) 
+            sheet.write(1, 0, "《 " + _("配送依頼書") + " 》", format_sheet_title) 
             
             sheet.merge_range(1, 2, 1, 3, so.sale_orders.dear_to_delivery if so.sale_orders.dear_to_delivery else '', format_name_company)
             sheet.write(1, 4, "  " + so.sale_orders.send_to_tel_fax if so.sale_orders.send_to_tel_fax else '', format_tel_fax)

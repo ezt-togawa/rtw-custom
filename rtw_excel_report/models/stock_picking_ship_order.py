@@ -121,7 +121,7 @@ class StockPickingShipOrder(models.AbstractModel):
             sheet.insert_image(1, 12, "logo2", {'image_data': img_io_ritzwell, 'y_offset': 2})
             
             # y,x
-            sheet.write(1, 1, "《 " + _("出荷依頼書") + " 》", format_sheet_title) 
+            sheet.write(1, 0, "《 " + _("出荷依頼書") + " 》", format_sheet_title) 
             
             send_to = ""
             company = ""

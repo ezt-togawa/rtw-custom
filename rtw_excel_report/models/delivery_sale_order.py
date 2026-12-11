@@ -128,7 +128,7 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.insert_image(1, 13, "logo2", {'image_data': img_io_ritzwell, 'y_offset': 2})
             
             # y,x
-            sheet.write(1, 1, "《 " + _("配送依頼書") + " 》", format_sheet_title)
+            sheet.write(1, 0, "《 " + _("配送依頼書") + " 》", format_sheet_title)
             
             sheet.write(2, 0, so.dear_to_delivery if so.dear_to_delivery else '', format_name_company)
             

@@ -162,7 +162,7 @@ class ReportMrpExcel(models.AbstractModel):
 
 
             # y,x
-            sheet.write(1, 1, "《 " + _("注文書") + " 》", format_sheet_title)
+            sheet.write(1, 0, "《 " + _("注文書") + " 》", format_sheet_title)
 
             sheet.merge_range(2, 0, 2, name_title_end_col, _("株式会社リッツウェル 宛"), format_addressee)
             # sheet.write(3, 0, so.sale_order_ritzwell_staff if so.sale_order_ritzwell_staff else "", format_text_14)

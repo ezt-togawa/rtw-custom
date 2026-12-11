@@ -184,7 +184,7 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.insert_image(2, 10, "stamp", {'image_data': img_io_stamp_signature, 'x_offset': 160, 'y_offset': 0})
 
             # y,x
-            sheet.write(1, 1, "《 " + _("御請求書") + " 》", format_sheet_title)
+            sheet.write(1, 0, "《 " + _("御請求書") + " 》", format_sheet_title)
             if so.send_to_company_invoice_sale and so.send_to_people_invoice_sale:
                 sheet.merge_range(2, 0, 2, name_title_end_col, so.send_to_company_invoice_sale, format_name_company_no_border)
                 sheet.merge_range(3, 0, 3, name_title_end_col, so.send_to_people_invoice_sale, format_name_people)

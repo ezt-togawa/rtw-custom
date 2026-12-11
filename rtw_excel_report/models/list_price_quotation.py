@@ -168,7 +168,7 @@ class ReportMrpExcel(models.AbstractModel):
             sheet.insert_image(1, 10, "logo2", {'image_data': img_io_ritzwell})
 
             # y,x
-            sheet.write(1, 1, "《 " + _("御見積書") + " 》", format_sheet_title)
+            sheet.write(1, 0, "《 " + _("御見積書") + " 》", format_sheet_title)
 
             if so.send_to_company and so.send_to_people:
                 sheet.merge_range(2, 0, 2, name_title_end_col, so.send_to_company, format_name_company_no_border)

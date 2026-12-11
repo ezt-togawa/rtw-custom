@@ -168,7 +168,7 @@ class ReportMrpExcel(models.AbstractModel):
                 sheet.insert_image(1, 9, "logo2", {'image_data': img_io_ritzwell})
 
                 # y,x
-                sheet.write(1, 1, "《 " + _("発注書") + " 》", format_sheet_title)
+                sheet.write(1, 0, "《 " + _("発注書") + " 》", format_sheet_title)
                 sheet.write(5, 0, _("発注番号"), format_text)
                 sheet.write(5, 1, mrp.sale_reference if mrp.sale_reference else mrp.name, format_text_14)
                 sheet.merge_range(3, 3, 3, 6, mrp.resend_so if mrp.resend_so else "", format_resend_so)
@@ -361,7 +361,7 @@ class ReportMrpExcel(models.AbstractModel):
                         'x_scale': 0.6,
                         'y_scale': 0.6,
                     })
-                sheet.write(1, 1, "《 " + _("検品発注書") + " 》", format_sheet_title)
+                sheet.write(1, 0, "《 " + _("検品発注書") + " 》", format_sheet_title)
                 sheet.write(5, 0, _("発注番号"), format_text)
                 sheet.write(5, 1, mrp.sale_reference if mrp.sale_reference else mrp.name, format_text_14)
                 sheet.write(6, 0, _("配達希望日"), format_text)
