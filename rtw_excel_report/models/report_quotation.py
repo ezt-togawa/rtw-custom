@@ -98,6 +98,7 @@ class ReportMrpExcel(models.AbstractModel):
         format_lines_14_top.set_num_format(num_format_trailing_0)
 
         format_data_text = workbook.add_format({'align': 'left', 'valign': 'top', 'text_wrap': True, 'font_name': font_name})
+        format_data_spec = workbook.add_format({'align': 'left', 'valign': 'top', 'font_name': font_name})
         format_data_number = workbook.add_format({'align': 'right', 'valign': 'top', 'font_name': font_name, 'num_format': num_format_trailing_0})
         format_data_money = workbook.add_format({'align': 'right', 'valign': 'top', 'font_name': font_name, 'num_format': num_format_with_symbol})
 
@@ -236,14 +237,13 @@ class ReportMrpExcel(models.AbstractModel):
             sheet_list_data.set_column("D:D", 14)
             sheet_list_data.set_column("E:E", 20)
             sheet_list_data.set_column("F:I", 14)
-            sheet_list_data.set_column("J:J", 40)
+            sheet_list_data.set_column("J:Z", 30)
             for col, value in enumerate([so.title or '', so.preferred_delivery_period or '', so.workday_id.name or '']):
                 sheet_list_data.write(0, col, value, format_data_text)
             for col, value in enumerate([so.amount_untaxed, so.amount_tax, so.amount_total, so.sale_order_total_list_price], start=3):
                 sheet_list_data.write(0, col, value, format_data_money)
             data_row = 1
             for line in so.order_line.filtered(lambda x: not x.is_pack_outside and not x.display_type):
-                spec = "\n".join(attr.strip() for attr in (line.sale_order_product_attr_all or '').split(',') if attr.strip())
                 sheet_list_data.write(data_row, 0, (line.sale_order_line_name_pdf or '').strip(), format_data_text)
                 sheet_list_data.write(data_row, 1, line.sale_order_line_summary_pdf or '', format_data_text)
                 sheet_list_data.write(data_row, 2, line.sale_line_product_no_delivery or '', format_data_text)
@@ -257,7 +257,8 @@ class ReportMrpExcel(models.AbstractModel):
                     sheet_list_data.write(data_row, 6, line.call_rate or 0, format_data_number)
                     sheet_list_data.write(data_row, 7, line.price_reduce or 0, format_data_money)
                 sheet_list_data.write(data_row, 8, line.price_subtotal or 0, format_data_money)
-                sheet_list_data.write(data_row, 9, spec, format_data_text)
+                for offset, attr in enumerate(a.strip() for a in (line.sale_order_product_attr_all or '').split(',') if a.strip()):
+                    sheet_list_data.write(data_row, 9 + offset, attr, format_data_spec)
                 data_row += 1
 
             if so.order_line:
