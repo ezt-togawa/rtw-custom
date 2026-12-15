@@ -36,36 +36,73 @@
               class="row zero_min_height">
             </div>
             <div class="row" style="margin-top:-50px;">
-              <div class="col-4 size14">
-                <div> 発注番号 <span class="size16"
-                    t-field="docs.name" />
+              <div class="col-8" style="font-size:15px;">
+                <div style="font-size:18px; white-space:nowrap;">
+                  <t t-if="docs.sipping_to == 'direct'">
+                    <div t-if="docs.shipping_to_text" t-field="docs.shipping_to_text" />
+                  </t>
+                  <t t-else="">
+                    <div t-if="docs.send_to_company_delivery" t-field="docs.send_to_company_delivery" />
+                    <div t-if="docs.send_to_people_delivery" t-field="docs.send_to_people_delivery" />
+                    <div t-if="docs.send_to_tel_fax" style="width:56%; border-bottom:1px solid #000; padding-bottom:2px;"
+                      t-esc="docs.send_to_tel_fax.replace('/FAX:', ' / FAX:')" />
+                  </t>
                 </div>
-                <div class="d-flex"> 入荷日 <span class="size16"
-                    t-if="docs.sale_order_warehouse_arrive_date"
-                    t-esc="docs.sale_order_warehouse_arrive_date" />
-                </div>
-                <br />
-                <div class="d-flex size16"> 搬入設置日 <span
-                    t-if="docs.sale_order_preferred_delivery_date"
-                    t-esc="docs.sale_order_preferred_delivery_date" />
-                </div>
-                <div class="d-flex size16"> 時間 <span t-if="docs.time_text"
-                    t-esc="docs.time_text" />
-                </div>
-                <br />
+                <div style="height:12px;"></div>
                 <div class="d-flex">
-                  <div>
-                    お届け先（物件名)
-                  </div>
-                  <div>
-                    <span class="size14" t-field="docs.title" />
-                    <div>
-                      <span t-field="docs.sale_order_partner_info" />
+                  <div style="width:37.5%;">
+                    <div style="font-size:16px;"> 発注番号 <span t-field="docs.name" />
+                    </div>
+                    <div style="font-size:16px;"> 入荷日 <span
+                        t-if="docs.sale_order_warehouse_arrive_date"
+                        t-esc="docs.sale_order_warehouse_arrive_date" />
+                    </div>
+                    <div style="height:16px;"></div>
+                    <div style="font-size:17px;"> 搬入設置日 <span
+                        t-if="docs.sale_order_preferred_delivery_date"
+                        t-esc="docs.sale_order_preferred_delivery_date" />
+                    </div>
+                    <div style="font-size:17px;"> 時間 <span t-if="docs.time_text"
+                        t-esc="docs.time_text" />
                     </div>
                   </div>
+                  <div style="width:62.5%;">
+                    <div class="d-flex">
+                      <div style="white-space:nowrap;">
+                        お届け先（物件名）:
+                      </div>
+                      <div>
+                        <span t-field="docs.title" />
+                        <div>
+                          <span t-field="docs.sale_order_partner_info" />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex">
+                      <div style="width:80px"> 郵便番号：</div>
+                      <t t-if="docs.forwarding_address_zip"> 〒 <div
+                          t-field="docs.forwarding_address_zip" />
+                      </t>
+                    </div>
+                    <div class="d-flex">
+                      <div style="width:80px" class="d-flex">
+                        <div class="w-50"> 住 </div>
+                        <div class="w-50">
+                          <span class=" text-end"> 所：</span>
+                        </div>
+                      </div>
+                      <div t-if="docs.forwarding_address" t-field="docs.forwarding_address" />
+                    </div>
+                    <div class="d-flex">
+                      <div style="width:80px">立 会 人：</div>
+                      <div t-if="docs.sale_witness_name_phone" t-field="docs.sale_witness_name_phone" />
+                    </div>
+                    <div style="height:16px;"></div>
+                    <div
+                      style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow:hidden;height:66px;">
+                      備考：<span t-field="docs.sale_order_shipping_notes" /></div>
+                  </div>
                 </div>
-              </div>
-              <div class="col-4">
               </div>
               <div class="col-4 size11 d-flex justify-content-end" name="company_address">
                 <div style="font-size:14px;">
@@ -94,38 +131,9 @@
                   <div>
                     <span t-esc="docs.hr_employee_printer" />
                   </div>
+                  <div style="height:20px;"></div>
+                  <div style="font-size:15px;">搬入費用：</div>
                 </div>
-              </div>
-            </div>
-            <div class="row py-2 size14 d-flex">
-              <div class="col-4">
-                <div class="d-flex">
-                  <div style="width:70px"> 郵便番号：</div>
-                  <t t-if="docs.forwarding_address_zip"> 〒 <div
-                      t-field="docs.forwarding_address_zip" />
-                  </t>
-                </div>
-                <div class="d-flex">
-                  <div style="width:70px" class="d-flex">
-                    <div class="w-50"> 住 </div>
-                    <div class="w-50">
-                      <span class=" text-end"> 所：</span>
-                    </div>
-                  </div>
-                  <div t-if="docs.forwarding_address" t-field="docs.forwarding_address" />
-                </div>
-                <div class="d-flex">
-                  <div style="width:70px">立 会 人：</div>
-                  <div t-if="docs.sale_witness_name_phone" t-field="docs.sale_witness_name_phone" />
-                </div>
-              </div>
-              <div class="col-5">
-                <div
-                  style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow:hidden;max-height:60px;">
-                  備考：<span t-field="docs.sale_order_shipping_notes" /></div>
-              </div>
-              <div class="col-3 size14">
-                <div class="pt-4 ml-5">搬入費用：</div>
               </div>
             </div>
             <table class="table">

@@ -117,11 +117,7 @@
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="row">
                 <div class="col-6 mb4">
-                    <img
-                        src="/custom_report_rtw/static/src/images/R_log.jpg"
-                        style="width: 76px; height: auto; object-fit: contain;"
-                        alt="Logo" />
-                    <span class="ml-2 size20">御見積書</span>
+                    <span style="font-size:26px;">《 御見積書 》</span>
                 </div>
 
                 <div class="col-6 text-right mt-2 size14">
@@ -142,11 +138,7 @@
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="row">
                 <div class="col-6 mb4" style="margin-bottom: 15px;">
-                    <img
-                        src="/custom_report_rtw/static/src/images/R_log.jpg"
-                        style="width: 76px; height: auto; object-fit: contain;"
-                        alt="Logo" />
-                    <span class="ml-2 size20">御見積書</span>
+                    <span style="font-size:26px;">御見積書</span>
 <!--                    <t t-if="docs.check_oversea">-->
 <!--                            <img-->
 <!--                            src="/custom_report_rtw/static/src/images/Overseas.jpg"-->
@@ -172,11 +164,7 @@
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="row">
                 <div class="col-6 mb4">
-                    <img
-                        src="/custom_report_rtw/static/src/images/R_log.jpg"
-                        style="width: 76px; height: auto; object-fit: contain;"
-                        alt="Logo" />
-                    <span class="ml-2 size20">御見積書</span>
+                    <span style="font-size:26px;">《 御見積書 》</span>
                 </div>
                 <div class="col-6 text-right mt-2 size14">
                     <div>No. <t t-esc="docs.name" /></div>
@@ -196,11 +184,7 @@
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="row">
                 <div class="col-6 mb4">
-                    <img
-                        src="/custom_report_rtw/static/src/images/R_log.jpg"
-                        style="width: 76px; height: auto; object-fit: contain;"
-                        alt="Logo" />
-                    <span class="ml-2 size20">単価御見積書</span>
+                    <span style="font-size:26px;">《 単価御見積書 》</span>
                 </div>
                 <div class="col-6 text-right mt-2 size14">
                     <div>No. <t t-esc="docs.name" /></div>
@@ -220,11 +204,7 @@
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="row">
                 <div class="col-6 mb4">
-                    <img
-                        src="/custom_report_rtw/static/src/images/R_log.jpg"
-                        style="width: 76px; height: auto; object-fit: contain;"
-                        alt="Logo" />
-                    <span class="ml-2 size20">御請求書</span>
+                    <span style="font-size:26px;">《 御請求書 》</span>
                 </div>
                 <div class="col-6 text-right mt-2 size14">
                     <div>No. <t t-esc="docs.sale_order.name" /></div>
@@ -244,11 +224,7 @@
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="row">
                 <div class="col-6 mb4">
-                    <img
-                        src="/custom_report_rtw/static/src/images/R_log.jpg"
-                        style="width: 76px; height: auto; object-fit: contain;"
-                        alt="Logo" />
-                    <span class="ml-2 size20">御請求書</span>
+                    <span style="font-size:26px;">《 御請求書 》</span>
                 </div>
                 <div class="col-6 text-right mt-2 size14">
                     <div>No. <t t-esc="docs.name" /></div>
@@ -264,36 +240,11 @@
             </div>
         </div>
     </template>
-    <template id="SO_unit_price_layout">
-        <div t-attf-class="header" t-att-style="report_header_style">
-            <div class="row" style="font-weight:bold">
-                <div class="col-6 mb4">
-                    <img
-                        src="/custom_report_rtw/static/src/images/company_logo.jpeg"
-                        style="max-height: 45px;"
-                        alt="Logo" />
-                    <span class="ml-2 size20">単価御見積書</span>
-                </div>
-                <div class="col-6 text-right mt-2">
-                    <t t-if="docs.lang_code == 'en_US'">
-                        <t t-esc="time.strftime('%Y-%m-%d')" />
-                    </t>
-                    <t t-else="">
-                        <t t-esc="time.strftime('%Y')" /> 年 <t t-esc="time.strftime('%m')" /> 月 <t
-                            t-esc="time.strftime('%d')" /> 日 </t>
-                </div>
-            </div>
-        </div>
-    </template>
     <template id="SO_purchase_order_header_layout">
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="row">
                 <div class="col-6 mb4">
-                    <img
-                        src="/custom_report_rtw/static/src/images/R_log.jpg"
-                        style="width: 76px; height: auto; object-fit: contain;"
-                        alt="Logo" />
-                    <span class="ml-2 size20">注文書</span>
+                    <span style="font-size:26px;">《 注文書 》</span>
 <!--                     <t t-if="docs.check_oversea">-->
 <!--                            <img-->
 <!--                            src="/custom_report_rtw/static/src/images/Overseas.jpg"-->
@@ -319,11 +270,7 @@
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="row">
                 <div class="col-6 mb4">
-                    <img
-                        src="/custom_report_rtw/static/src/images/R_log.jpg"
-                        style="width: 76px; height: auto; object-fit: contain;"
-                        alt="Logo" />
-                    <span class="ml-2 size20">注文書</span>
+                    <span style="font-size:26px;">《 注文書 》</span>
 <!--                     <t t-if="docs.check_oversea">-->
 <!--                            <img-->
 <!--                            src="/custom_report_rtw/static/src/images/Overseas.jpg"-->
@@ -350,11 +297,7 @@
             <div t-attf-class="header" t-att-style="report_header_style">
                 <div class="row">
                     <div class="col-8" style="margin-bottom: 15px;">
-                        <img
-                            src="/custom_report_rtw/static/src/images/R_log.jpg"
-                            style="width: 76px; height: auto; object-fit: contain;"
-                            alt="Logo" />
-                        <span class="ml-2 size20"> 発注書 </span>
+                        <span style="font-size:26px;">《 発注書 》</span>
                          
                         <t t-if="mrp.mrp_production_so_id.overseas">
                             <img
@@ -393,11 +336,7 @@
             <div t-attf-class="header" t-att-style="report_header_style">
                 <div class="row">
                     <div class="col-8" style="margin-bottom: 15px;">
-                        <img
-                            src="/custom_report_rtw/static/src/images/R_log.jpg"
-                            style="width: 76px; height: auto; object-fit: contain;"
-                            alt="Logo" />
-                        <span class="ml-2 size20"> 検品発注書 </span>
+                        <span style="font-size:26px;">《 検品発注書 》</span>
                          
                         <t t-if="mrp.mrp_production_so_id.overseas">
                             <img
@@ -437,11 +376,7 @@
             <div t-attf-class="header" t-att-style="report_header_style">
                 <div class="row">
                     <div class="col-8 mb4">
-                        <img
-                            src="/custom_report_rtw/static/src/images/company_logo.jpeg"
-                            style="max-height: 45px;"
-                            alt="Logo" />
-                        <span class="ml-2 size20">発注書(部材用)</span>
+                        <span style="font-size:26px;">《 発注書(部材用) 》</span>
                         <t t-if="po._name == 'purchase.order'">
                             <span
                                 class="ml-5 size15" t-if="po.purchase_order_company"
@@ -504,27 +439,7 @@
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="d-flex">
                 <div class="col-10 mb4 d-flex">
-                    <div>
-                        <img
-                            src="/custom_report_rtw/static/src/images/R_log.jpg"
-                            style="width: 76px; height: auto; object-fit: contain;"
-                            alt="Logo" />
-                    </div>
-                    <div class="ml-2 size22">配送依頼書</div>
-                    <div class="ml-5 size18">
-                        <t t-if="docs.sipping_to == 'direct'">
-                            <span t-if="docs.shipping_to_text" t-field="docs.shipping_to_text" />
-                        </t>
-                        <t t-else="">
-                            <div class="d-flex">
-                                <div>
-                                    <div t-if="docs.send_to_company_delivery" t-field="docs.send_to_company_delivery" />
-                                    <div t-if="docs.send_to_people_delivery" t-field="docs.send_to_people_delivery" />
-                                    <div t-if="docs.send_to_tel_fax" t-field="docs.send_to_tel_fax" />
-                                </div>
-                            </div>
-                        </t>
-                    </div>
+                    <div style="font-size:24px;">《 配送依頼書 》</div>
                 </div>
                 <div class="col-2 text-right mt-2 size14">
                     <div>No. <t t-esc="docs.name" /></div>
@@ -542,13 +457,7 @@
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="d-flex">
                 <div class="col-10 mb4 d-flex">
-                    <div>
-                        <img
-                            src="/custom_report_rtw/static/src/images/R_log.jpg"
-                            style="width: 76px; height: auto; object-fit: contain;"
-                            alt="Logo" />
-                    </div>
-                    <div class="ml-2 size22">配送依頼書</div>
+                    <div style="font-size:26px;">《 配送依頼書 》</div>
                     <div class="ml-5 size18">
                         <t t-if="docs.sale_orders.sipping_to == 'direct'">
                             <span t-if="docs.sale_orders.shipping_to_text"
@@ -590,11 +499,7 @@
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="row">
                 <div class="col-8 mb4">
-                    <img
-                        src="/custom_report_rtw/static/src/images/company_logo.jpeg"
-                        style="max-height: 45px;"
-                        alt="Logo" />
-                    <span class="ml-2 size20">出荷依頼書</span>
+                    <span style="font-size:26px;">《 出荷依頼書 》</span>
                     <t t-if="docs.lang_code == 'en_US'">
                         <span class="ml-5 size15">御中 <span
                                 t-if="docs.partner_id.parent_id"
@@ -625,11 +530,7 @@
         <div t-attf-class="header" t-att-style="report_header_style">
             <div class="row">
                 <div class="col-6 mb4">
-                    <img
-                        src="/custom_report_rtw/static/src/images/R_log.jpg"
-                        style="width: 76px; height: auto; object-fit: contain;"
-                        alt="Logo" />
-                    <span class="ml-2 size20">商品仕様書</span>
+                    <span style="font-size:26px;">《 商品仕様書 》</span>
                 </div>
                 <div class="col-6 text-right mt-2 size12">
                     <div>No. <t t-esc="docs.name" /></div>

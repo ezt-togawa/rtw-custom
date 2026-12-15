@@ -20,6 +20,9 @@ class mrp_recreate(models.Model):
             production.origin_sale_line_id = production._resolve_origin_sale_line_id()
         return production
 
+    def _get_inspection_sale_line(self):
+        return self.origin_sale_line_id or super(mrp_recreate, self)._get_inspection_sale_line()
+
     def _resolve_origin_sale_line_id(self):
         """
         製造と対になる販売明細を特定して保持しておく
@@ -137,6 +140,7 @@ class mrp_recreate(models.Model):
         # ==================================================
         mo.action_confirm()
         active_sub_mos.action_confirm()
+        (mo | active_sub_mos)._add_inspection_workorder()
 
         # ==================================================
         # ステップ5：親を起点とした重複整理（新しく湧いた不要な子製造を消す、孫製造はない前提）

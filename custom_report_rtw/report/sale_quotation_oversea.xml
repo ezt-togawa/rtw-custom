@@ -61,7 +61,7 @@
                                         <div class="size28 total-price bold">
                                             <span>税込合計</span>
                                             <div style="float:right">
-                                                <span t-field="docs.amount_total" />
+                                                <span t-field="docs.amount_total" />&#160;&#160;
                                             </div>
                                         </div>
                                         <div>税抜定価合計 <div class="float-right">
@@ -151,15 +151,12 @@
                             <div class="col-4"></div>
                             <div class="col-8 text-right">消費税は含まれておりません</div>
                         </div>
-                        <table
+                        <style>.quotation-block td { border-top: 0 !important; }</style>
+<table
                             class="table">
                             <t t-set="number" t-value="0" />
-                            <t t-foreach="docs.order_line.filtered(lambda x: not x.is_pack_outside)"
-                                t-as="l" t-groupby="10"
-                                t-att-last="last">
-                                <t t-set="total_subprice"
-                                    t-value="total_subprice + l.price_subtotal" />
-                                <t t-if="l_index == 0">
+                            <t t-foreach="docs.report_line_blocks(docs.order_line.filtered(lambda x: not x.is_pack_outside))" t-as="block">
+<t t-if="block_index == 0">
                                     <thead>
                                         <tr class="table-title bold"
                                             style="font-size:13px;background-color:#999999">
@@ -182,21 +179,24 @@
                                         </tr>
                                     </thead>
                                 </t>
-                                <tbody class="invoice_tbody">
+                                <tbody class="invoice_tbody" style="border-top:0;"><tr style="page-break-inside: avoid;"><td colspan="8" style="padding:0; border:0;"><table class="quotation-block" style="width:100%; table-layout:fixed; border-collapse:collapse; margin:0;"><colgroup><col style="width:3%;" /><col style="width:28%;" /><col style="width:30%;" /><col style="width:5%;" /><col style="width:8%;" /><col style="width:6%;" /><col style="width:10%;" /><col style="width:10%;" /></colgroup>
+<t t-foreach="block" t-as="l">
+<t t-set="total_subprice" t-value="total_subprice + l.price_subtotal" />
+
                                     <t>
                                         <t
                                             t-if="l.display_type =='line_section' or l.display_type =='line_note'">
-                                            <tr class="size15 table-border-bottom-auto">
+                                            <tr class="size15 table-border-bottom-auto" style="border-bottom-width:2px;">
                                                 <t t-if="l.display_type =='line_section'">
                                                     <td class="bg-section" />
-                                                    <td class="size11 bg-section" colspan="9"
+                                                    <td class="size11 bg-section" colspan="7"
                                                         style="padding: 6px 0px;">
                                                         <span t-field="l.name" />
                                                     </td>
                                                 </t>
                                                 <t t-elif="l.display_type =='line_note'">
                                                     <td />
-                                                    <td class="size11" colspan="9"
+                                                    <td class="size11" colspan="7"
                                                         style="padding: 6px 0px;">
                                                         <span t-field="l.name" />
                                                     </td>
@@ -204,7 +204,7 @@
                                             </tr>
                                         </t>
                                         <t t-else="">
-                                            <tr class="size15 table-border-bottom">
+                                            <tr class="size15 table-border-bottom" style="border-bottom-width:2px;">
                                                 <td class="text-center"
                                                     style="font-size:16px; padding: 10px 6px;">
                                                     <t t-set="number" t-value="number + 1" />
@@ -277,7 +277,7 @@
                                             </tr>
                                         </t>
                                     </t>
-                                </tbody>
+                                </t></table></td></tr></tbody>
                             </t>
                         </table>
                         <div style="page-break-before: always;">

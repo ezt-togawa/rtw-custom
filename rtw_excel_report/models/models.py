@@ -4,6 +4,7 @@ from datetime import datetime
 import math
 import babel.dates
 import pytz
+from .report_bank import get_invoice_bank_lines
 
 class SaleOrderExcelReport(models.Model):
     _inherit = "sale.order"
@@ -380,21 +381,13 @@ class SaleOrderExcelReport(models.Model):
                     
             record.sale_order_partner_info = partner_info
             
+    @api.depends('user_id')
     def _compute_bank(self):
         for record in self:
-            if record.lang_code =="en_US":
-                record.sale_order_bank_name = "Nippon City Bank (0190)"
-                record.sale_order_bank_branch = "Chikushi Dori Branch (714)"
-                record.sale_order_number_account = "(Regular) 0272585"
-            elif record.lang_code =="ja_JP":
-                record.sale_order_bank_name = "西日本シティ銀行 （0190）"
-                record.sale_order_bank_branch = "筑紫通 （ﾁｸｼﾄﾞｵﾘ） 支店 （714）"
-                record.sale_order_number_account = "（普）0272585"
-            else:
-                record.sale_order_bank_name = "Nippon City Bank (0190)"
-                record.sale_order_bank_branch = "Chikushi Dori Branch (714)"
-                record.sale_order_number_account = "(Regular) 0272585"
-            
+            lead_user = record.opportunity_id.user_id if 'opportunity_id' in record._fields else False
+            user = lead_user or record.user_id
+            record.sale_order_bank_name, record.sale_order_bank_branch, record.sale_order_number_account = get_invoice_bank_lines(user)
+
     def _compute_print_staff(self):
         for line in self:
             printing_staff = ''
@@ -2112,6 +2105,9 @@ class AccountMoveExcelReport(models.Model):
         "Acc move confirm date",
         compute="_compute_acc_move_confirm_date",
     )
+    acc_move_bank_name = fields.Char(compute="_compute_acc_move_bank")
+    acc_move_bank_branch = fields.Char(compute="_compute_acc_move_bank")
+    acc_move_number_account = fields.Char(compute="_compute_acc_move_bank")
 
     acc_move_invoice_name = fields.Char(
         "Acc move invoice name",
@@ -2254,6 +2250,11 @@ class AccountMoveExcelReport(models.Model):
                 if line.partner_id.bank_ids.acc_number
                 else ""
             )
+
+    @api.depends('invoice_user_id')
+    def _compute_acc_move_bank(self):
+        for move in self:
+            move.acc_move_bank_name, move.acc_move_bank_branch, move.acc_move_number_account = get_invoice_bank_lines(move.invoice_user_id)
 
     def _compute_acc_move_confirm_date(self):
         for line in self:

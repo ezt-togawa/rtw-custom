@@ -63,7 +63,7 @@
                                         <div class="size28 total-price bold">
                                             <span>税込合計</span>
                                             <div style="float:right">
-                                                <span t-field="docs.sale_order_list_price_total"/>
+                                                <span t-field="docs.sale_order_list_price_total"/>&#160;&#160;
                                             </div>
                                         </div>
                                         <div>税抜定価合計 <div class="float-right">
@@ -145,7 +145,8 @@
                             <div class="col-4"></div>
                             <div class="col-8 text-right">消費税は含まれておりません</div>
                         </div>
-                        <table
+                        <style>.quotation-block td { border-top: 0 !important; }</style>
+<table
                             class="table table-condensed">
                             <thead>
                                 <tr class="table-title bold"
@@ -158,26 +159,26 @@
                                     <th class="text-right" style="width:10%; padding-right:8px;">販売金額</th>
                                 </tr>
                             </thead>
-                            <tbody class="invoice_tbody">
+                            
                                 <t t-set="number" t-value="0" />
-                                <t
-                                    t-foreach="docs.order_line.filtered(lambda x: not x.is_pack_outside)"
-                                    t-as="l"
-                                >
+                                <t t-foreach="docs.report_line_blocks(docs.order_line.filtered(lambda x: not x.is_pack_outside))" t-as="block">
+<tbody class="invoice_tbody" style="border-top:0;"><tr style="page-break-inside: avoid;"><td colspan="6" style="padding:0; border:0;"><table class="quotation-block" style="width:100%; table-layout:fixed; border-collapse:collapse; margin:0;"><colgroup><col style="width:2%;" /><col style="width:36%;" /><col style="width:36%;" /><col style="width:8%;" /><col style="width:8%;" /><col style="width:10%;" /></colgroup>
+<t t-foreach="block" t-as="l">
+
                                     <t
                                         t-if="l.display_type =='line_note' or l.display_type =='line_section'">
                                         <tr
-                                            class="size12 table-border-bottom-auto">
+                                            class="size12 table-border-bottom-auto" style="border-bottom-width:2px;">
                                             <t t-if="l.display_type =='line_note'">
                                                 <td />
-                                                <td class="size11" colspan="9"
+                                                <td class="size11" colspan="5"
                                                     style="padding: 6px 0px;">
                                                     <span t-field="l.name" />
                                                 </td>
                                             </t>
                                             <t t-elif="l.display_type =='line_section'">
                                                 <td class="bg-section"></td>
-                                                <td class="size11 bg-section" colspan="9"
+                                                <td class="size11 bg-section" colspan="5"
                                                     style="padding: 6px 0px;">
                                                     <span t-field="l.name" />
                                                 </td>
@@ -186,7 +187,7 @@
                                     </t>
                                     <t t-else="">
                                         <tr
-                                            class="size15 table-border-bottom">
+                                            class="size15 table-border-bottom" style="border-bottom-width:2px;">
                                             <t t-set="total_subprice"
                                                 t-value="total_subprice + l.price_subtotal" />
                                             <t t-set="total_listprice"
@@ -245,7 +246,7 @@
                                         </tr>
                                     </t>
                                 </t>
-                            </tbody>
+                            </table></td></tr></tbody></t>
                         </table>
                     </div>
                     <t t-call="custom_report_rtw.page_footer_layout"></t>
