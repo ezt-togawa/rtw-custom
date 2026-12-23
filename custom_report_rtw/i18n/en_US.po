@@ -90,6 +90,7 @@ msgstr "*1 Customer's Own Leather &amp; Material"
 
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid ""
 "/\n"
 "                                Draft Invoice"
@@ -183,6 +184,7 @@ msgstr "<span class=\"title_pdf\"> Bank Account for Transfer: </span>"
 
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "<span class=\"title_pdf\">お支払内容 : </span>"
 msgstr "<span class=\"title_pdf\"> Payment Details: </span>"
 
@@ -194,11 +196,13 @@ msgstr "<span class=\"title_pdf\"> Payment Details: </span>"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "<span class=\"title_pdf\">お支払期限: </span>"
 msgstr "<span class=\"title_pdf\"> Payment Due Date: </span>"
 
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_list_price
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
@@ -221,6 +225,7 @@ msgstr "<span class=\"title_pdf\"> Payment Method: </span>"
 
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "<span class=\"title_pdf\">消費税(10%) </span>"
 msgstr "<span class=\"title_pdf\"> Consumption Tax (10%) </span>"
 
@@ -234,11 +239,13 @@ msgstr "<span class=\"title_pdf\"> Order Deadline: </span>"
 
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "<span class=\"title_pdf\">税抜合計 </span>"
 msgstr "<span class=\"title_pdf\"> Total (Excl. Tax) </span>"
 
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_list_price
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
@@ -261,6 +268,7 @@ msgstr "<span class=\"title_pdf\"> Requested Delivery Date: </span>"
 
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "<span class=\"title_pdf\">納品日 : </span>"
 msgstr "<span class=\"title_pdf\"> Delivery Date: </span>"
 
@@ -493,6 +501,7 @@ msgstr ""
 
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "<span> 件名 :</span>"
 msgstr "<span> Subject: </span>"
 
@@ -644,18 +653,17 @@ msgstr "<span>Hakata-ku, Fukuoka City, Fukuoka Pref.</span>"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_list_price
-#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
 msgid "<span>税抜定価合計 </span>"
 msgstr "<span>Total List Price (Excl. Tax) </span>"
 
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_list_price
-#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
 msgid "<span>税込合計</span>"
 msgstr "<span>Total (Incl. Tax)</span>"
 
@@ -994,6 +1002,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_inspection_order_list_form
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_pdf_list_form
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_sheet_for_part
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
@@ -1268,6 +1277,7 @@ msgstr ""
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "Stamp"
 msgstr ""
 
@@ -1591,6 +1601,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_inspection_order_list_form
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_product_spec
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
@@ -1759,6 +1770,8 @@ msgstr "Subject"
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
 msgid "件名 :"
 msgstr "Subject:"
 
@@ -1796,6 +1809,8 @@ msgstr "Remarks"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "備考 :"
 msgstr "Remarks:"
 
@@ -1838,6 +1853,8 @@ msgstr "Shipping Date:"
 
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_sheet_for_part
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "単価"
 msgstr "Unit Price"
 
@@ -1852,6 +1869,7 @@ msgstr "Unit Price Quotation"
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_inspection_order_list_form
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_pdf_list_form
@@ -1873,6 +1891,7 @@ msgstr "Product Name / Specs"
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_delivery_order_sale
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
@@ -1901,11 +1920,11 @@ msgstr "Product Specification"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_list_price
-#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_unit_price
 msgid "定価"
 msgstr "List Price"
@@ -1918,6 +1937,7 @@ msgstr "List Price:"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "定価合計 :"
 msgstr "Total List Price:"
 
@@ -1936,6 +1956,7 @@ msgstr "List Price Quotation"
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_list_price
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_unit_price
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "平素より格別のお引き立てを賜り厚く御礼申し上げます。"
 msgstr ""
 "We would like to express our sincere gratitude for your continued patronage."
@@ -1943,6 +1964,7 @@ msgstr ""
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid ""
 "平素より格別のお引き立てを賜り厚く御礼申し上げます。 <br/>\n"
 "                                            下記の通り、ご請求申し上げます。<br/>"
@@ -1994,9 +2016,9 @@ msgstr "Cubic Feet / Measurement"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
-#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_unit_price
 msgid "掛率"
 msgstr "Rate / Markup"
@@ -2024,6 +2046,7 @@ msgstr "Revision History"
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_inspection_order_list_form
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_pdf_list_form
@@ -2067,7 +2090,6 @@ msgstr "Overseas"
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_list_price
-#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
 msgid "消費税"
 msgstr "Consumption Tax"
 
@@ -2079,7 +2101,6 @@ msgstr "Consumption Tax (10%)"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_list_price
-#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_unit_price
 msgid "消費税は含まれておりません"
 msgstr "Consumption tax is not included"
@@ -2142,7 +2163,6 @@ msgstr "Shiratani Arrival Date"
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_list_price
-#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
 msgid "税抜合計"
 msgstr "Total (Excl. Tax)"
 
@@ -2172,6 +2192,7 @@ msgstr "Witness Contact Information"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "筑紫通 （ﾁｸｼﾄﾞｵﾘ） 支店 （714）"
 msgstr "Chikushi Dori Branch (714)"
 
@@ -2189,6 +2210,8 @@ msgstr "Delivery Address"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "納品場所 :"
 msgstr "Delivery Location:"
 
@@ -2207,6 +2230,7 @@ msgstr "Assembly"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "西日本シティ銀行 （0190）"
 msgstr "The Nishi-Nippon City Bank (0190)"
 
@@ -2225,6 +2249,7 @@ msgstr "Invoice"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_sheet_for_part
 msgid "販売価格合計 :"
 msgstr "Total Sales Price:"
@@ -2232,8 +2257,8 @@ msgstr "Total Sales Price:"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
-#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_unit_price
 msgid "販売単価"
 msgstr "Sales Unit Price"
@@ -2241,11 +2266,11 @@ msgstr "Sales Unit Price"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_purchase_order_fixed_price
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_list_price
-#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_unit_price
 msgid "販売金額"
 msgstr "Sales Amount"
@@ -2332,5 +2357,175 @@ msgstr "Unpacking"
 #. module: custom_report_rtw
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_3
 #: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_4
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
 msgid "（普）0272585"
 msgstr "(Ordinary) 0272585"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_header_layout_oversea
+msgid "<span style=\"font-size:26px;\">プロフォーマ・インボイス</span>"
+msgstr "<span style=\"font-size:26px;\">Proforma Invoice</span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
+msgid "小計"
+msgstr "Subtotal"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
+msgid "付加価値税"
+msgstr "VAT"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
+msgid "<span>合計金額</span>"
+msgstr "<span>Total Amount</span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+msgid "価格"
+msgstr "Price"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+msgid "割引率"
+msgstr "Discount"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
+msgid "金額"
+msgstr "Amount"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
+msgid "取引先:"
+msgstr "Client:"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+msgid "担当者:"
+msgstr "Contact:"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
+msgid "<span class=\"title_pdf\">取引先VAT番号 : </span>"
+msgstr "<span class=\"title_pdf\">Client VAT No.: </span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
+msgid "<span class=\"title_pdf\">取引先注文番号 : </span>"
+msgstr "<span class=\"title_pdf\">Client Order No.: </span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+msgid "<span class=\"title_pdf\">有効期限 : </span>"
+msgstr "<span class=\"title_pdf\">Valid Until: </span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
+msgid "支払条件 :"
+msgstr "Payment Term:"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_quotation_oversea
+msgid "運賃支払条件 :"
+msgstr "Delivery Term:"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_invoice_sale_header_layout_oversea
+msgid "<span style=\"font-size:26px;\">請求書</span>"
+msgstr "<span style=\"font-size:26px;\">Invoice</span>"
+
+#. module: custom_report_rtw
+#: model:ir.actions.report,name:custom_report_rtw.report_invoice_rtw_oversea
+msgid "請求書（海外）"
+msgstr "Invoice (Overseas)"
+
+#. module: custom_report_rtw
+#: model:ir.actions.report,print_report_name:custom_report_rtw.report_invoice_rtw_oversea
+msgid "'請求書（海外）-' + object.current_print"
+msgstr "'Invoice (Overseas)-' + object.current_print"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_shipping_order_header_layout
+msgid "<span style=\"font-size:26px;\">《 出荷依頼書 》</span>"
+msgstr "<span style=\"font-size:26px;\">《 Shipping Request Form 》</span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_unit_price_header_layout
+msgid "<span style=\"font-size:26px;\">《 単価御見積書 》</span>"
+msgstr "<span style=\"font-size:26px;\">《 Unit Price Quotation 》</span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_product_spec_header_layout
+msgid "<span style=\"font-size:26px;\">《 商品仕様書 》</span>"
+msgstr "<span style=\"font-size:26px;\">《 Product Specification 》</span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_header_layout
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_list_price_header_layout
+msgid "<span style=\"font-size:26px;\">《 御見積書 》</span>"
+msgstr "<span style=\"font-size:26px;\">《 Quotation 》</span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_invoice_header_layout
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_invoice_sale_header_layout
+msgid "<span style=\"font-size:26px;\">《 御請求書 》</span>"
+msgstr "<span style=\"font-size:26px;\">《 Invoice 》</span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_inspection_order_form_header_layout
+msgid "<span style=\"font-size:26px;\">《 検品発注書 》</span>"
+msgstr "<span style=\"font-size:26px;\">《 Purchase Order Inspection 》</span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_purchase_list_order_header_layout
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_purchase_order_header_layout
+msgid "<span style=\"font-size:26px;\">《 注文書 》</span>"
+msgstr "<span style=\"font-size:26px;\">《 Order Form 》</span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_purchase_order_sheet_header_layout
+msgid "<span style=\"font-size:26px;\">《 発注書 》</span>"
+msgstr "<span style=\"font-size:26px;\">《 Purchase Order 》</span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_purchase_order_sheet_for_part_header_layout
+msgid "<span style=\"font-size:26px;\">《 発注書(部材用) 》</span>"
+msgstr "<span style=\"font-size:26px;\">《 Purchase Order (Components) 》</span>"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_delivery_order_header_layout
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.SO_delivery_order_stock_header_layout
+msgid "《 配送依頼書 》"
+msgstr "《 Delivery Request Form 》"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_delivery_order_sale
+msgid "お届け先（物件名）:"
+msgstr "Delivery Address (Property Name):"
+
+#. module: custom_report_rtw
+#: model_terms:ir.ui.view,arch_db:custom_report_rtw.report_invoice_oversea
+msgid "お振込先口座 :"
+msgstr "Bank Information:"
+
+#. module: custom_report_rtw
+#: code:addons/custom_report_rtw/models/mrp.py:0
+#, python-format
+msgid "[別注]"
+msgstr "[Special order]"
+
+#. module: custom_report_rtw
+#: code:addons/custom_report_rtw/models/mrp.py:0
+#, python-format
+msgid "[特注]"
+msgstr "[Custom order]"

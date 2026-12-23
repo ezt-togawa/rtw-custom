@@ -3302,3 +3302,97 @@ msgstr "Set"
 #, python-format
 msgid "ﾁｪｯｸ"
 msgstr "Check"
+
+#. module: rtw_excel_report
+#: model:ir.actions.report,name:rtw_excel_report.account_invoice_oversea
+msgid "請求書（海外）"
+msgstr "Invoice (Overseas)"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "小計"
+msgstr "Subtotal"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "付加価値税"
+msgstr "VAT"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "合計金額"
+msgstr "Total Amount"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "単価"
+msgstr "Unit Price"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "金額"
+msgstr "Amount"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "取引先:"
+msgstr "Client:"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "取引先VAT番号 : "
+msgstr "Client VAT No.: "
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "取引先注文番号 : "
+msgstr "Client Order No.: "
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "支払条件"
+msgstr "Payment Term"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "お振込先口座"
+msgstr "Bank Information"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "入金"
+msgstr "Payment"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/invoice_account_move_oversea.py:0
+#, python-format
+msgid "残額"
+msgstr "Balance Due"
+
+#. module: rtw_excel_report
+#: model:ir.actions.report,print_report_name:rtw_excel_report.account_invoice_oversea
+msgid "'請求書（海外）-' + object.current_print"
+msgstr "'Invoice_Overseas-' + object.current_print"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/models.py:0
+#, python-format
+msgid "[別注]"
+msgstr "[Special order]"
+
+#. module: rtw_excel_report
+#: code:addons/rtw_excel_report/models/models.py:0
+#, python-format
+msgid "[特注]"
+msgstr "[Custom order]"

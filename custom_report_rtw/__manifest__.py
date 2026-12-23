@@ -37,6 +37,7 @@
         'report/sale_product_spec.xml',
         'report/sale_delivery_order.xml',
         'report/sale_invoice.xml',
+        'report/sale_invoice_oversea.xml',
         
         # delivery
         'report/picking_delivery_order.xml',
@@ -59,6 +60,7 @@
         'views/views.xml',
         'views/templates.xml',
         "views/res_company_view.xml",
+        'data/res_company_data.xml',
         
         'report/purchase.xml',
         'report/mrp.xml',

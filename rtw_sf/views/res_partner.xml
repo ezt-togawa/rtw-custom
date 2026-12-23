@@ -65,6 +65,7 @@
                     <field name="multiplier_black" string="multiplier_black"/>
                     <field name="multiplier_green" string="multiplier_green"/>
                     <field name="fare_payment_terms" string="fare_payment_terms"/>
+                    <field name="fare_payment_terms_free" string="運賃支払条件(海外用)"/>
                 </xpath>
                 <xpath expr="//field[@name='function']" position="after">
                     <field name="department" string="department"/>

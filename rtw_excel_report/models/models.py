@@ -4,7 +4,7 @@ from datetime import datetime
 import math
 import babel.dates
 import pytz
-from .report_bank import get_invoice_bank_lines
+from .report_bank import get_invoice_bank_lines, get_report_salesperson
 
 class SaleOrderExcelReport(models.Model):
     _inherit = "sale.order"
@@ -384,9 +384,7 @@ class SaleOrderExcelReport(models.Model):
     @api.depends('user_id')
     def _compute_bank(self):
         for record in self:
-            lead_user = record.opportunity_id.user_id if 'opportunity_id' in record._fields else False
-            user = lead_user or record.user_id
-            record.sale_order_bank_name, record.sale_order_bank_branch, record.sale_order_number_account = get_invoice_bank_lines(user)
+            record.sale_order_bank_name, record.sale_order_bank_branch, record.sale_order_number_account = get_invoice_bank_lines(get_report_salesperson(record))
 
     def _compute_print_staff(self):
         for line in self:
@@ -2105,6 +2103,7 @@ class AccountMoveExcelReport(models.Model):
         "Acc move confirm date",
         compute="_compute_acc_move_confirm_date",
     )
+    acc_move_client_oversea = fields.Char(compute="_compute_acc_move_client_oversea")
     acc_move_bank_name = fields.Char(compute="_compute_acc_move_bank")
     acc_move_bank_branch = fields.Char(compute="_compute_acc_move_bank")
     acc_move_number_account = fields.Char(compute="_compute_acc_move_bank")
@@ -2250,6 +2249,18 @@ class AccountMoveExcelReport(models.Model):
                 if line.partner_id.bank_ids.acc_number
                 else ""
             )
+
+    def _compute_acc_move_client_oversea(self):
+        for move in self:
+            partner = move.partner_id.with_context(lang=move.lang_code)
+            client = contact = ''
+            if partner.company_type == 'company':
+                client = partner.name or ''
+            elif partner:
+                if partner.parent_id.name and not (partner.dummy and partner.last_name):
+                    client = partner.parent_id.name + (' Co., Ltd.' if move.lang_code == 'en_US' else '')
+                contact = partner.last_name or ''
+            move.acc_move_client_oversea = client or contact
 
     @api.depends('invoice_user_id')
     def _compute_acc_move_bank(self):

@@ -5,3 +5,9 @@ def get_invoice_bank_lines(user):
         return '', '', ''
     account = accounts[0]
     return account.bank_id.name or '', account.bank_id.bic or '', account.acc_number or ''
+
+
+def get_report_salesperson(order):
+    # 販売担当者が空のときだけ、商談の担当者、取引先の担当営業の順で補う
+    lead_user = order.opportunity_id.user_id if 'opportunity_id' in order._fields else order.env['res.users']
+    return order.user_id or lead_user or order.partner_id.user_id
