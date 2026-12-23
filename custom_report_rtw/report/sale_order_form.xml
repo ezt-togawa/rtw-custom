@@ -196,11 +196,11 @@
                   <t t-else="">
                     <tr class="table-border-bottom" style="border-bottom-width:2px;">
                       <t>
-                        <td class="text-center" style="font-size:16px;">
+                        <td class="text-center" style="white-space:nowrap; font-size:16px;">
                           <t t-set="number" t-value="number + 1" />
                           <t t-esc="number" />
                         </td>
-                        <td class="text-left" style="font-size:15px;">
+                        <td class="text-left" style="font-size:15px; padding-left:0;">
                           <div class="two-lines">
                             <div t-if="l.sale_order_line_name_pdf"
                               t-field="l.sale_order_line_name_pdf" />
