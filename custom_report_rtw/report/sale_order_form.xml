@@ -72,19 +72,19 @@
                     </div>
                   </div>
                 </div>
-                <div style="position:absolute; top:0; left:66.667%; width:33.333%; font-size:15px;">
+                <div style="position:absolute; top:0; left:60%; width:37%; font-size:15px; word-wrap:break-word;">
                   <div>
                     <span class="title_pdf">納品希望日 : </span>
                     <span t-if="docs.preferred_delivery_period"
                       t-esc="docs.preferred_delivery_period" />
                   </div>
-                  <div class="d-flex">
-                    <div class="title_pdf" style="white-space:nowrap;">納品場所 : </div>
-                    <div style="white-space:pre-line;" t-esc="docs.forwarding_address" />
+                  <div style="overflow:hidden;">
+                    <div class="title_pdf" style="float:left; white-space:nowrap;">納品場所 : </div>
+                    <div style="overflow:hidden; white-space:pre-line;" t-esc="docs.forwarding_address" />
                   </div>
-                  <div class="d-flex" style="max-height:100px; overflow:hidden;">
-                    <div class="title_pdf" style="white-space:nowrap;">備考 : </div>
-                    <div style="white-space:pre-line;" t-esc="docs.special_note" />
+                  <div style="max-height:100px; overflow:hidden;">
+                    <div class="title_pdf" style="float:left; white-space:nowrap;">備考 : </div>
+                    <div style="overflow:hidden; white-space:pre-line;" t-esc="docs.special_note" />
                   </div>
                 </div>
               </div>
