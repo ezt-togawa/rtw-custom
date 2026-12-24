@@ -160,10 +160,20 @@
               </div>
             </table>
           </div>
-          <t t-call="custom_report_rtw.page_footer_layout__"></t>
+          <t t-call="custom_report_rtw.page_footer_layout_product_spec"></t>
         </t>
       </t>
     </t>
+  </template>
+  <template id="page_footer_layout_product_spec">
+    <div t-attf-class="footer" style="width:100%;">
+      <div style="display:inline-block; width:50%; vertical-align:bottom;">
+        Page: <span class="page" /> / <span class="topage" />
+      </div>
+      <div style="display:inline-block; width:49%; text-align:right; vertical-align:bottom;">
+        <img style="width:170px; height:auto;" src="/custom_report_rtw/static/src/images/Ritzwell_log.jpg" alt="Logo" />
+      </div>
+    </div>
   </template>
   <record id="paperformat_report_product_spec" model="report.paperformat">
     <field name="name">Product Spec</field>

@@ -102,6 +102,10 @@ class productSpec(models.AbstractModel):
         logo_R.save(img_io_R, 'PNG')
         img_io_R.seek(0)
 
+        image_footer_logo = get_module_resource('rtw_excel_report', 'img', 'Ritzwell_log.jpg')
+        img_io_footer = BytesIO()
+        resize_keep_aspect(image_footer_logo, 500).save(img_io_footer, 'PNG', dpi=(300, 300))
+
         # different format  width font 
         format_sheet_title = workbook.add_format({ 'align': 'left', 'valign': 'vcenter', 'font_size':18, 'font_name': font_name})
         format_text = workbook.add_format({'align': 'left', 'valign': 'vcenter', 'font_name': font_name, 'font_size':10, 'text_wrap':True})
@@ -127,14 +131,19 @@ class productSpec(models.AbstractModel):
             sheet.set_print_scale(71)
             
             margin_header = 0.3
-            margin_footer = 0.3
+            # フッター画像が本文に重ならないよう、下余白との差を画像の高さ以上にする
+            margin_footer = 0.2
             left_margin = 0.24
             right_margin = 0.24
             top_margin = 0.5
             bottom_margin = 0.5
             sheet.set_margins(left=left_margin, right=right_margin, top=top_margin,bottom= bottom_margin)
             sheet.set_header( f'{"&"}R No．{so.name  if so.name else ""}', margin=margin_header) 
-            sheet.set_footer(f'{"&"}L page{" "}{"&"}P/{"&"}N',margin=margin_footer)    
+            sheet.set_footer('&L page &P/&N&R&G', {
+                'image_right': 'Ritzwell_log.png',
+                'image_data_right': BytesIO(img_io_footer.getvalue()),
+                'margin': margin_footer,
+            })
             
             sheet.fit_to_pages(1, 0)
             sheet.center_horizontally()
