@@ -43,9 +43,9 @@
                                     <t t-set="client_label">取引先:</t>
                                     <t t-set="contact_label">担当者:</t>
                                     <div t-if="docs.send_to_company_oversea" class="so_price"
-                                        t-raw="docs.render_fit_text('%s %s' % (client_label, docs.send_to_company_oversea), 482, 22, underline=not docs.send_to_people_oversea)" />
+                                        t-raw="docs.render_fit_text('%s %s' % (client_label, docs.send_to_company_oversea), 464, 22, underline=not docs.send_to_people_oversea)" />
                                     <div t-if="docs.send_to_people_oversea" class="so_price"
-                                        t-raw="docs.render_fit_text('%s %s' % (contact_label, docs.send_to_people_oversea), 482, 22, underline=True, fixed_width=True)" />
+                                        t-raw="docs.render_fit_text('%s %s' % (contact_label, docs.send_to_people_oversea), 464, 22, underline=True, fixed_width=True)" />
                                     <div class="size16 greeting-block">
                                         <div>
                                             <span class="title_pdf">取引先VAT番号 : </span>
@@ -59,7 +59,7 @@
                                 </div>
                                 <t t-set="subject_label">件名 :</t>
                                 <div class="so_price"
-                                    t-raw="docs.render_fit_text(subject_label + ' ' + (docs.title or ''), 482, 22, underline=True, fixed_width=True)" />
+                                    t-raw="docs.render_fit_text(subject_label + ' ' + (docs.title or ''), 464, 22, underline=True, fixed_width=True)" />
                                 <div class="col-6 size16" style="width:86%; max-width:86%; flex:0 0 86%;">
                                     <div class="width-money" style="max-width:none;">
                                         <t t-set="currency_dp" t-value="docs.currency_id.decimal_places" />
@@ -80,36 +80,36 @@
                                     </div>
                                 </div>
                                 </td>
-                                <td style="vertical-align:top; padding:0; border:0; font-size:15px;">
+                                <td style="vertical-align:top; padding:0 0 0 4px; border:0; font-size:15px;">
                                     <table style="width:100%; border:0; border-collapse:collapse;">
                                             <tr>
-                                                <td style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;"><span class="title_pdf">有効期限 : </span><t t-esc="'&#160;&#160;'" /></td>
+                                                <td style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;"><span class="title_pdf">有効期限 : </span><t t-esc="'&#160;'" /></td>
                                                 <td style="vertical-align:top; padding:0; border:0;"><span t-field="docs.sale_order_validity_date" /></td>
                                             </tr>
                                             <tr>
-                                                <td style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;"><span class="title_pdf">納品希望日 : </span><t t-esc="'&#160;&#160;'" /></td>
+                                                <td style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;"><span class="title_pdf">納品希望日 : </span><t t-esc="'&#160;'" /></td>
                                                 <td style="vertical-align:top; padding:0; border:0;"><span t-esc="docs.preferred_delivery_period" /></td>
                                             </tr>
                                             <tr>
-                                                <td style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;"><span class="title_pdf">製作日数 : </span><t t-esc="'&#160;&#160;'" /></td>
+                                                <td style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;"><span class="title_pdf">製作日数 : </span><t t-esc="'&#160;'" /></td>
                                                 <td style="vertical-align:top; padding:0; border:0;"><span t-if="docs.workday_id" t-esc="docs.workday_id.name" /></td>
                                             </tr>
                                             <tr>
-                                                <td class="title_pdf" style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;">納品場所 : <t t-esc="'&#160;&#160;'" /></td>
+                                                <td class="title_pdf" style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;">納品場所 : <t t-esc="'&#160;'" /></td>
                                                 <td style="vertical-align:top; padding:0; border:0; white-space:pre-line;" t-esc="docs.forwarding_address" />
                                             </tr>
                                     </table>
                                     <table style="width:100%; border:0; border-collapse:collapse;">
                                             <tr>
-                                                <td class="title_pdf" style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;">支払条件 : <t t-esc="'&#160;&#160;'" /></td>
+                                                <td class="title_pdf" style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;">支払条件 : <t t-esc="'&#160;'" /></td>
                                                 <td style="vertical-align:top; padding:0; border:0; white-space:pre-line;" t-esc="docs.overseas_payment_term" />
                                             </tr>
                                             <tr>
-                                                <td class="title_pdf" style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;">運賃支払条件 : <t t-esc="'&#160;&#160;'" /></td>
+                                                <td class="title_pdf" style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;">運賃支払条件 : <t t-esc="'&#160;'" /></td>
                                                 <td style="vertical-align:top; padding:0; border:0; white-space:pre-line;" t-esc="docs.overseas_delivery_term" />
                                             </tr>
                                             <tr>
-                                                <td class="title_pdf" style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;">備考 : <t t-esc="'&#160;&#160;'" /></td>
+                                                <td class="title_pdf" style="vertical-align:top; padding:0; border:0; width:1%; white-space:nowrap; text-align:right;">備考 : <t t-esc="'&#160;'" /></td>
                                                 <td style="vertical-align:top; padding:0; border:0; white-space:pre-line;" t-esc="docs.special_note" />
                                             </tr>
                                     </table>
