@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_oversea">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="custom_report_rtw.so_ex_layout">
+                    <t t-set="total_subprice" t-value="0" />
+                    <t t-if="not o" t-set="o" t-value="doc" />
+                    <t t-if="not company">
+                        <!-- Multicompany -->
+                        <t t-if="company_id">
+                            <t t-set="company" t-value="company_id" />
+                        </t>
+                        <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                            <t t-set="company" t-value="o.company_id.sudo()" />
+                        </t>
+                        <t t-else="else">
+                            <t t-set="company" t-value="res_company" />
+                        </t>
+                    </t>
+                    <t t-call="custom_report_rtw.SO_invoice_sale_header_layout_oversea"></t>
+                    <div class="page">
+                        <t
+                            t-set="type">quotation</t>
+                        <t t-set="address">
+                            <div t-field="docs.partner_id"
+                                t-options='{"widget": "contact", "fields": ["address", "name"],
+                        "no_marker": True}' />
+                            <p t-if="docs.partner_id.vat"><t
+                                    t-esc="docs.company_id.country_id.vat_label or 'Tax ID'" />: <span
+                                    t-field="docs.partner_id.vat" />
+                            </p>
+                        </t>
+                        <div t-if="docs.company_id.logo or docs.company_id.report_header"
+                            class="row zero_min_height">
+                        </div>
+                        <div class="row size13" style="margin-top:-50px;">
+                            <div class="col-8" style="min-height:260px;">
+                                <table style="width:112%; table-layout:fixed; border:0; border-collapse:collapse;">
+                                <tr>
+                                <td style="width:51.1%; vertical-align:top; padding:0; border:0;">
+                                <t t-set="client_label">取引先:</t>
+                                <div t-if="docs.invoice_client_oversea" class="so_price"
+                                    t-raw="docs.render_fit_text('%s %s' % (client_label, docs.invoice_client_oversea), 482, 22, underline=True)" />
+                                <div class="size16 greeting-block">
+                                    <div>
+                                        <span class="title_pdf">取引先VAT番号 : </span>
+                                        <span t-esc="docs.partner_invoice_id.vat" />
+                                    </div>
+                                    <div>
+                                        <span class="title_pdf">取引先注文番号 : </span>
+                                        <span t-esc="docs.customer_order_number" />
+                                    </div>
+                                </div>
+                                <t t-set="subject_label">件名 :</t>
+                                <div class="so_price mt-1"
+                                    t-raw="docs.render_fit_text(subject_label + ' ' + (docs.title or ''), 482, 22, underline=True, fixed_width=True)" />
+                                <div class="col-8 size16" style="width:86%; max-width:86%;">
+                                    <div class="width-money" style="overflow:hidden; max-width:none;">
+                                        <t t-set="currency_dp" t-value="docs.currency_id.decimal_places" />
+                                        <div>小計 <div class="float-right">
+                                                <span t-esc="docs.currency_id.name" />&#160;<span t-esc="'{0:,.{1}f}'.format(docs.amount_untaxed, currency_dp)" />
+                                            </div>
+                                        </div>
+                                        <div>付加価値税 <div class="float-right">
+                                                <span t-esc="docs.currency_id.name" />&#160;<span t-esc="'{0:,.{1}f}'.format(docs.amount_tax, currency_dp)" />
+                                            </div>
+                                        </div>
+                                        <div class="size28 total-price bold" style="white-space:nowrap;">
+                                            <span>合計金額</span>
+                                            <div style="float:right">
+                                                <span t-esc="docs.currency_id.name" />&#160;<span t-esc="'{0:,.{1}f}'.format(docs.amount_total, currency_dp)" />&#160;&#160;
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                </td>
+                                <td style="vertical-align:top; padding:0; border:0; font-size:15px;">
+                                    <div style="overflow:hidden;">
+                                        <div class="title_pdf" style="float:left; min-width:130px; white-space:nowrap;">支払条件 : </div>
+                                        <div style="overflow:hidden; word-wrap:break-word; white-space:pre-line;" t-esc="docs.overseas_payment_term" />
+                                    </div>
+                                    <div style="overflow:hidden;">
+                                        <div class="title_pdf" style="float:left; min-width:130px; white-space:nowrap;"> お振込先口座 : </div>
+                                        <div style="overflow:hidden; word-wrap:break-word;">
+                                            <div t-esc="docs.report_bank_name" />
+                                            <div t-esc="docs.report_bank_branch" />
+                                            <div t-esc="docs.report_bank_account" />
+                                        </div>
+                                    </div>
+                                    <div style="overflow:hidden;">
+                                        <div class="title_pdf" style="float:left; min-width:130px; white-space:nowrap;">備考 : </div>
+                                        <div style="overflow:hidden; word-wrap:break-word; white-space:pre-line;" t-esc="docs.sale_order_billing_notes" />
+                                    </div>
+                                </td>
+                                </tr>
+                                </table>
+                            </div>
+                            <div
+                                class="col-4 size11" name="company_address" style="position: relative;">
+                                <div style="position: absolute; top: 45px; right: 0; z-index: 1; opacity: 0.3;">
+                                    <img style="width: 120px; height: 125px; object-fit: contain;"
+                                        src="/custom_report_rtw/static/src/images/signature_photo.png"
+                                        alt="Stamp" />
+                                </div>
+                                <div class="float-right" style="position: relative; z-index: 2;">
+                                    <div>
+                                        <img style="width:250px;height:auto; object-fit:contain;"
+                                            src="/custom_report_rtw/static/src/images/Ritzwell_log.jpg"
+                                            alt="Logo" />
+                                    </div>
+                                    <div style="font-size: 14px; white-space:pre-line;" t-esc="docs.overseas_report_header" />
+                                </div>
+                            </div>
+                        </div>
+                        <style>.quotation-block td { border-top: 0 !important; }</style>
+<table class="table">
+                            <t t-set="number" t-value="0" />
+                            <t t-foreach="docs.report_line_blocks(docs.order_line.filtered(lambda x: not x.is_pack_outside))" t-as="block">
+<t t-if="block_index == 0">
+                                    <thead>
+                                        <tr class="table-title bold"
+                                            style="font-size:13px;background-color:#999999">
+                                            <th class="text-center" style="width:3%">№</th>
+                                            <th class="text-left" style="width:30%">品名</th>
+                                            <th class="text-left" style="width:42%">品番・サイズ</th>
+                                            <th class="text-right" style="width:5%; padding:12px 20px 12px 0px;">数量</th>
+                                            <th class="text-right" style="width:10%">単価</th>
+                                            <th class="text-right" style="width:10%; padding-right:8px;">金額</th>
+                                        </tr>
+                                    </thead>
+                                </t>
+                                <tbody class="invoice_tbody" style="border-top:0;"><tr style="page-break-inside: avoid;"><td colspan="6" style="padding:0; border:0;"><table class="quotation-block" style="width:100%; table-layout:fixed; border-collapse:collapse; margin:0;"><colgroup><col style="width:3%;" /><col style="width:30%;" /><col style="width:42%;" /><col style="width:5%;" /><col style="width:10%;" /><col style="width:10%;" /></colgroup>
+<t t-foreach="block" t-as="l">
+
+
+                                    <t
+                                        t-if="l.display_type =='line_note' or l.display_type =='line_section'">
+                                        <tr class="size15 table-border-bottom-auto" style="border-bottom-width:2px;">
+                                            <t t-if="l.display_type =='line_note'">
+                                                <td class="text-center size12">
+                                                </td>
+                                                <td class="size11" colspan="5"
+                                                    style="padding: 6px 0px;">
+                                                    <span t-field="l.name" />
+                                                </td>
+                                            </t>
+                                            <t t-elif="l.display_type =='line_section'">
+                                                <td class="bg-section">
+                                                </td>
+                                                <td class="size11 bg-section" colspan="5"
+                                                    style="padding: 6px 0px;">
+                                                    <span t-field="l.name" />
+                                                </td>
+                                            </t>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr class="size15 table-border-bottom" style="border-bottom-width:2px;">
+                                            <t>
+                                                <td class="text-center" style="font-size:16px; white-space:nowrap;">
+                                                    <t t-set="number" t-value="number + 1" />
+                                                    <t t-esc="number" />
+                                                </td>
+                                                <td class="text-left" style="font-size:15px; padding-left:0;">
+                                                    <div class="two-lines">
+                                                        <div t-if="l.sale_order_line_name_pdf"
+                                                            t-field="l.sale_order_line_name_pdf" />
+                                                        <div t-if="l.product_id.summary"
+                                                            t-field="l.product_id.summary" />
+                                                        <!-- <div t-if="l.p_type ==
+                                                        'special'">別注</div>
+                                                        <div t-if="l.p_type == 'custom'">特注</div> -->
+                                                    </div>
+                                                </td>
+                                                <td class="text-left">
+                                                    <div class="two-lines">
+                                                        <div style="font-size:16px;"
+                                                            t-if="l.product_id.product_no"
+                                                            t-field="l.product_id.product_no" />
+                                                        <t t-if="l.product_size">
+                                                            <span style="font-size:15px;"
+                                                                t-esc="l.product_size" />
+                                                        </t>
+                                                    </div>
+                                                </td>
+                                                <td class="text-right" style="font-size:16px; padding: 12px 20px 12px 0px;">
+                                                    <div id="quote_qty" class="two-lines">
+                                                      <t t-if="not l.is_tax_excluded_product">
+                                                        <span
+                                                            t-esc="l.sale_order_line_product_uom_qty" />
+                                                      </t>
+                                                    </div>
+                                                </td>
+                                                <td class="text-right" style="font-size:16px;">
+                                                    <div class="two-lines">
+                                                      <t t-if="not l.is_tax_excluded_product">
+                                                        <span style="font-size:16px"
+                                                              t-field="l.price_reduce"
+                                                              t-options='{"widget": "float", "precision": docs.currency_id.decimal_places}' />
+                                                      </t>
+                                                    </div>
+                                                </td>
+                                                <td class="text-right" style="font-size:16px; padding-right:8px;">
+                                                    <div class="two-lines">
+                                                        <span style="font-size:16px"
+                                                              t-field="l.price_subtotal"
+                                                              t-options='{"widget": "float", "precision": docs.currency_id.decimal_places}' />
+                                                    </div>
+                                                </td>
+                                            </t>
+                                        </tr>
+                                    </t>
+                                </t></table></td></tr></tbody>
+                            </t>
+                        </table>
+                        <t t-call="custom_report_rtw.page_footer_layout__"></t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="report_invoice_rtw_oversea" model="ir.actions.report">
+        <field name="name">請求書（海外）</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_rtw.report_invoice_oversea</field>
+        <field name="report_file">custom_report_rtw.report_invoice_oversea</field>
+        <field name="binding_model_id" ref="model_sale_order" />
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_invoice_report_4" />
+        <field name="binding_view_types">form</field>
+        <field name="print_report_name">'請求書（海外）-' + object.current_print</field>
+    </record>
+</odoo>

@@ -9,6 +9,13 @@
                 <xpath expr="//field[@name='favicon']" position="after">
                     <field name="chop" widget='image' class="oe_avatar" />
                 </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="海外帳票" name="overseas_report">
+                        <group>
+                            <field name="overseas_report_header" placeholder="Ritzwell &amp; Co.&#10;5-2-9 Itazuke Hakata-ku, Fukuoka 812-0888 Japan&#10;Tel: ...&#10;E-mail: ...&#10;VAT NO. ..." />
+                        </group>
+                    </page>
+                </xpath>
             </field>
         </record>
     </data>

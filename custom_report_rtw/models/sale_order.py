@@ -12,7 +12,7 @@ import json
 from PIL import Image
 from markupsafe import Markup, escape
 from .report_line_blocks import build_report_line_blocks
-from .report_bank import get_invoice_bank_lines
+from .report_bank import get_invoice_bank_lines, get_report_salesperson
 
 
 class SaleOrder(models.Model):
@@ -39,6 +39,12 @@ class SaleOrder(models.Model):
     send_to_company = fields.Char(string="send to company" , compute="_compute_send_to")
     send_to_people = fields.Char(string="send to people" , compute="_compute_send_to")
     dear_to = fields.Char(string="send to people" , compute="_compute_send_to")
+    send_to_company_oversea = fields.Char(string="send to company oversea", compute="_compute_send_to_oversea")
+    send_to_people_oversea = fields.Char(string="send to people oversea", compute="_compute_send_to_oversea")
+    invoice_client_oversea = fields.Char(string="invoice client oversea", compute="_compute_invoice_client_oversea")
+    overseas_report_header = fields.Text(string="overseas report header", compute="_compute_overseas_report_header")
+    overseas_payment_term = fields.Text(string="overseas payment term", compute="_compute_overseas_terms")
+    overseas_delivery_term = fields.Text(string="overseas delivery term", compute="_compute_overseas_terms")
     sale_order_discount = fields.Char(string="sale order discount" , compute="_compute_sale_order_discount")
     registration_number = fields.Char(string="registration number" , compute="_compute_registration_number")
     current_print = fields.Char(compute="_compute_current_print")
@@ -100,6 +106,39 @@ class SaleOrder(models.Model):
             so.send_to_company = company_name
             so.send_to_people = partner_name
             so.dear_to = send
+
+    def _overseas_client_contact(self, partner):
+        client = ''
+        contact = ''
+        partner = partner.with_context(lang=self.lang_code)
+        if partner:
+            if partner.company_type == 'company':
+                client = partner.name or ''
+            else:
+                if partner.parent_id and partner.parent_id.name and not (partner.dummy and partner.last_name):
+                    suffix = ' Co., Ltd.' if self.lang_code == 'en_US' else ''
+                    client = partner.parent_id.name + suffix
+                contact = partner.last_name or ''
+        return client, contact
+
+    def _compute_send_to_oversea(self):
+        for so in self:
+            so.send_to_company_oversea, so.send_to_people_oversea = so._overseas_client_contact(so.partner_id)
+
+    def _compute_invoice_client_oversea(self):
+        for so in self:
+            client, contact = so._overseas_client_contact(so.partner_invoice_id)
+            so.invoice_client_oversea = client or contact
+
+    def _compute_overseas_report_header(self):
+        for so in self:
+            so.overseas_report_header = get_report_salesperson(so).sudo().company_id.overseas_report_header or ''
+
+    def _compute_overseas_terms(self):
+        for so in self:
+            billing = so.partner_invoice_id.with_context(lang=so.lang_code)
+            so.overseas_payment_term = billing.payment_terms_1 or ''
+            so.overseas_delivery_term = billing.fare_payment_terms_free or ''
 
     def _send_to_company_invoice_sale(self):
         for so in self:
@@ -181,137 +220,31 @@ class SaleOrder(models.Model):
                 'hr_employee_fax': _("fax.06-4963-8778"),
                 'hr_employee_printer': so.sale_order_printing_staff
             }
-
-            if so.opportunity_id:
-                crm_lead = self.env['crm.lead'].search([('id','=',so.opportunity_id.id)])
-                for crm in crm_lead:
-                    if crm.user_id:
-                        hr_employee = self.env['hr.employee'].with_context({'lang':self.lang_code}).search([('user_id','=',crm.user_id.id)])
-                        if hr_employee:
-                            for employee in hr_employee:
-                                if employee.address_id :
-                                    res = employee.address_id
-                                    if res.company_type == 'company':
-                                        so.hr_employee_company =  res.name if res.name else ''
-                                    else:
-                                        if res.parent_id :
-                                            so.hr_employee_company   =  res.parent_id.name if res.parent_id.name else ''
-                                        else:
-                                            so.hr_employee_company =  ''
-                                            
-                                    if res.site:
-                                        if so.lang_code == 'ja_JP':
-                                            so.hr_employee_department = (res.site)
-                                        else:
-                                            so.hr_employee_department = (res.site)
-                                    else:
-                                        so.hr_employee_department = ''
-                                    
-                                    so.hr_employee_zip = ("〒" + res.zip) if res.zip else ''
-                                    
-                                    if so.lang_code == 'ja_JP':
-                                        so.hr_employee_info = f"{res.state_id.name or ''}  {res.city or ''} {res.street or ''} {res.street2 or ''}"
-                                        so.hr_employee_address1 = f"{res.state_id.name or ''}  {res.city or ''}"
-                                        so.hr_employee_address2 = f"{res.street or ''} {res.street2 or ''}"
-                                    else:
-                                        so.hr_employee_info = f"{res.street or ''} {res.street2 or ''} {res.city or ''} {res.state_id.name or ''}"
-                                        so.hr_employee_address1 = f"{res.street or ''} {res.street2 or ''}"
-                                        so.hr_employee_address2 = f"{res.city or ''}  {res.state_id.name or ''}  "
-                                        
-                                    so.hr_employee_tel = ("tel." + res.phone) if res.phone != False else ''
-                                    so.hr_employee_fax = ("fax." + res.fax) if res.fax != False else ''
-                                    
-                                    so.hr_employee_printer = employee.name  if employee.name  else ''
-                                else:
-                                    so.update(hr_defaults)
-                        else:
-                            so.update(hr_defaults)
-                    else:
-                        so.update(hr_defaults)
-            elif so.user_id:
-                hr_employee = self.env['hr.employee'].with_context({'lang':self.lang_code}).search([('user_id','=',so.user_id.id)])
-                if hr_employee:
-                    for employee in hr_employee:
-                        if employee.address_id :
-                            res = employee.address_id
-                            if res.company_type == 'company':
-                                so.hr_employee_company =  res.name if res.name else ''
-                            else:
-                                if res.parent_id :
-                                    so.hr_employee_company   =  res.parent_id.name if res.parent_id.name else ''
-                                else:
-                                    so.hr_employee_company =  ''
-                                            
-                            if res.site:
-                                if so.lang_code == 'ja_JP':
-                                    so.hr_employee_department = (res.site)
-                                else:
-                                    so.hr_employee_department = (res.site)
-                            else:
-                                so.hr_employee_department = ''
-                                    
-                            so.hr_employee_zip = ("〒" + res.zip) if res.zip else ''
-                                    
-                            if so.lang_code == 'ja_JP':
-                                so.hr_employee_info = f"{res.state_id.name or ''}  {res.city or ''} {res.street or ''} {res.street2 or ''}"
-                                so.hr_employee_address1 = f"{res.state_id.name or ''}  {res.city or ''}"
-                                so.hr_employee_address2 = f"{res.street or ''} {res.street2 or ''}"
-                            else:
-                                so.hr_employee_info = f"{res.street or ''} {res.street2 or ''} {res.city or ''} {res.state_id.name or ''}"
-                                so.hr_employee_address1 = f"{res.street or ''} {res.street2 or ''}"
-                                so.hr_employee_address2 = f"{res.city or ''}  {res.state_id.name or ''}  "
-                                        
-                            so.hr_employee_tel = ("tel." + res.phone) if res.phone != False else ''
-                            so.hr_employee_fax = ("fax." + res.fax) if res.fax != False else ''
-                                    
-                            so.hr_employee_printer = employee.name  if employee.name  else ''
-                        else:
-                            so.update(hr_defaults)
-                else:
-                    so.update(hr_defaults)
-            elif so.partner_id and so.partner_id.user_id:
-                hr_employee = self.env['hr.employee'].with_context({'lang':self.lang_code}).search([('user_id','=',so.partner_id.user_id.id)])
-                if hr_employee:
-                    for employee in hr_employee:
-                        if employee.address_id :
-                            res = employee.address_id
-                            if res.company_type == 'company':
-                                so.hr_employee_company =  res.name if res.name else ''
-                            else:
-                                if res.parent_id :
-                                    so.hr_employee_company   =  res.parent_id.name if res.parent_id.name else ''
-                                else:
-                                    so.hr_employee_company =  ''
-                                            
-                            if res.site:
-                                if so.lang_code == 'ja_JP':
-                                    so.hr_employee_department = (res.site)
-                                else:
-                                    so.hr_employee_department = (res.site)
-                            else:
-                                so.hr_employee_department = ''
-                                    
-                            so.hr_employee_zip = ("〒" + res.zip) if res.zip else ''
-                                    
-                            if so.lang_code == 'ja_JP':
-                                so.hr_employee_info = f"{res.state_id.name or ''}  {res.city or ''} {res.street or ''} {res.street2 or ''}"
-                                so.hr_employee_address1 = f"{res.state_id.name or ''}  {res.city or ''}"
-                                so.hr_employee_address2 = f"{res.street or ''} {res.street2 or ''}"
-                            else:
-                                so.hr_employee_info = f"{res.street or ''} {res.street2 or ''} {res.city or ''} {res.state_id.name or ''}"
-                                so.hr_employee_address1 = f"{res.street or ''} {res.street2 or ''}"
-                                so.hr_employee_address2 = f"{res.city or ''}  {res.state_id.name or ''}  "
-                                        
-                            so.hr_employee_tel = ("tel." + res.phone) if res.phone != False else ''
-                            so.hr_employee_fax = ("fax." + res.fax) if res.fax != False else ''
-                                    
-                            so.hr_employee_printer = employee.name  if employee.name  else ''
-                        else:
-                            so.update(hr_defaults)
-                else:
-                    so.update(hr_defaults)
-            else:
+            salesperson = get_report_salesperson(so)
+            employee = self.env['hr.employee'].with_context(lang=so.lang_code).search(
+                [('user_id', '=', salesperson.id)], limit=1) if salesperson else self.env['hr.employee']
+            res = employee.address_id
+            if not res:
                 so.update(hr_defaults)
+                continue
+
+            if res.company_type == 'company':
+                so.hr_employee_company = res.name or ''
+            else:
+                so.hr_employee_company = res.parent_id.name or ''
+            so.hr_employee_department = res.site or ''
+            so.hr_employee_zip = ("〒" + res.zip) if res.zip else ''
+            if so.lang_code == 'ja_JP':
+                so.hr_employee_info = f"{res.state_id.name or ''}  {res.city or ''} {res.street or ''} {res.street2 or ''}"
+                so.hr_employee_address1 = f"{res.state_id.name or ''}  {res.city or ''}"
+                so.hr_employee_address2 = f"{res.street or ''} {res.street2 or ''}"
+            else:
+                so.hr_employee_info = f"{res.street or ''} {res.street2 or ''} {res.city or ''} {res.state_id.name or ''}"
+                so.hr_employee_address1 = f"{res.street or ''} {res.street2 or ''}"
+                so.hr_employee_address2 = f"{res.city or ''}  {res.state_id.name or ''}  "
+            so.hr_employee_tel = ("tel." + res.phone) if res.phone else ''
+            so.hr_employee_fax = ("fax." + res.fax) if res.fax else ''
+            so.hr_employee_printer = employee.name or ''
 
     def _compute_registration_number(self):
         if self.env.user.lang == 'en_US':
@@ -391,11 +324,10 @@ class SaleOrder(models.Model):
     def report_line_blocks(self, lines):
         return build_report_line_blocks(lines)
 
-    @api.depends('user_id', 'opportunity_id.user_id')
+    @api.depends('user_id', 'opportunity_id.user_id', 'partner_id.user_id')
     def _compute_report_bank(self):
         for so in self:
-            user = so.opportunity_id.user_id or so.user_id
-            so.report_bank_name, so.report_bank_branch, so.report_bank_account = get_invoice_bank_lines(user)
+            so.report_bank_name, so.report_bank_branch, so.report_bank_account = get_invoice_bank_lines(get_report_salesperson(so))
 
 
 class SaleOrderLine(models.Model):

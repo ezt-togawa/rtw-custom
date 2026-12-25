@@ -4,7 +4,6 @@ from . import models
 
 # sale
 from . import report_quotation
-from . import report_quotation_oversea
 from . import list_price_quotation
 from . import unit_price_quotation
 from . import purchase_order_form
@@ -19,6 +18,7 @@ from . import stock_picking_ship_order
 
 # invoice
 from . import invoice_account_move
+from . import invoice_account_move_oversea
 
 # purchase
 from . import purchase_order_for_part

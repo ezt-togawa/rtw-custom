@@ -27,7 +27,6 @@
         # 'security/ir.model.access.csv',
         'views/views.xml',
         'views/sale_quotation.xml',
-        'views/sale_quotation_oversea.xml',
         'views/sale_list_price_quotation.xml',
         'views/sale_unit_price_quotation.xml',
         'views/sale_order_form.xml',
@@ -48,6 +47,7 @@
 
         # invoice
         'views/account_invoice.xml',
+        'views/account_invoice_oversea.xml',
 
         # purchase order
         'views/purchase_order_component.xml',     #list,form

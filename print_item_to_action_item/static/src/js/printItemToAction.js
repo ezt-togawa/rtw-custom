@@ -44,7 +44,6 @@ odoo.define('print_item_to_action_item.ChangeProp', function (require) {
                     this.props.items.action.filter(val => {
                         if (val.xml_id && val.xml_id.split('.')[0].startsWith(module_excel)) {
                             if (val.xml_id.split('.')[1] == 'report_quotation') item_cus[0] = val
-                            else if (val.xml_id.split('.')[1] == 'report_quotation_oversea') item_cus[1] = val
                             else if (val.xml_id.split('.')[1] == 'list_price_quotation') item_cus[2] = val
                             else if (val.xml_id.split('.')[1] == 'unit_price_quotation') item_cus[3] = val
                             else if (val.xml_id.split('.')[1] == 'report_purchase_order') item_cus[4] = val
@@ -56,7 +55,7 @@ odoo.define('print_item_to_action_item.ChangeProp', function (require) {
                             item_odoo.push(val)
                         }
                     })
-                    this.props.items.action = [...item_odoo, ...item_cus];
+                    this.props.items.action = [...item_odoo, ...item_cus.filter(Boolean)];
                     this.props.items.print = this.props.items.print.filter(val => val.report_file.startsWith(module_pdf))
                 } else if (model == "mrp.production") {
                     this.props.items.print = this.props.items.print.filter(val => val.report_file.startsWith(module_pdf) && val.xml_id.split('.')[1] != 'report_mrp_order_rtw')

@@ -63,6 +63,7 @@ class rtw_sf_partner(models.Model):
         ('4', '運賃込み（設置まで）'),
     ], default='',
         string="fare_payment_terms", tracking=True)  # 支払条件運賃 OK Field9__c
+    fare_payment_terms_free = fields.Text("運賃支払条件(海外用)", tracking=True, translate=True)
     categorization = fields.Selection([
         ('1', '大手HM'),
         ('2', 'その他HM'),

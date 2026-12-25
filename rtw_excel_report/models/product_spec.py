@@ -232,7 +232,7 @@ class productSpec(models.AbstractModel):
             sheet.set_row(53, 14.4)
             
             # y,x,y,x
-            sheet.merge_range(1, 5, 3, 11, "《 " + _("商品仕様書") + " 》", format_sheet_title) 
+            sheet.merge_range(1, 2, 3, 8, "《 " + _("商品仕様書") + " 》", format_sheet_title) 
             sheet.merge_range(2, 43, 2, 48, so.sale_order_current_date if so.sale_order_current_date else "", format_date)
             sheet.merge_range(5, 2, 5, 48, (_("件名 : ") + so.title) if so.title else _("件名 : "), format_text_14)
 
@@ -547,7 +547,7 @@ class productSpec(models.AbstractModel):
                                 sheet.set_row(more_height + 53, 14.4)
                                 
                                 # y,x,y,x
-                                sheet.merge_range(more_height + 1, 5, more_height + 3, 11, "《 " + _("商品仕様書") + " 》", format_sheet_title) 
+                                sheet.merge_range(more_height + 1, 2, more_height + 3, 8, "《 " + _("商品仕様書") + " 》", format_sheet_title) 
                                 sheet.merge_range(more_height + 2, 43,more_height + 2, 48, so.sale_order_current_date if so.sale_order_current_date else "", format_date)
                                 sheet.merge_range(more_height + 5, 2, more_height + 5, 48, (_("件名 : ") + so.title) if so.title else _("件名 : "), format_text_14)
                     
