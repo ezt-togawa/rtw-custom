@@ -30,7 +30,7 @@ class MrpProductionCus(models.Model):
     sales_order = fields.Char(string='販売オーダー', compute="_compute_sales_order")
     sale_line_product_type = fields.Selection(related='origin_sale_line_id.p_type', string='製品タイプ')
     calendar_display_name = fields.Text(compute="_compute_display_name_calendar", store=True)
-    shipping = fields.Char(compute="_compute_shipping", string="送付先")
+    shipping = fields.Char(compute="_compute_shipping", compute_sudo=True, string="送付先")
     
     days_remaining = fields.Integer(string='Days Remaining', compute='_compute_days_remaining')
     # 製造開始予定日再計算フラグ＆製造画面変更マーククリアのトリガー
@@ -99,12 +99,19 @@ class MrpProductionCus(models.Model):
         else:
             self.waypoint_option = ""        
 
+    @api.depends('address_ship', 'storehouse_id.name', 'sale_reference')
+    @api.depends_context('lang')
     def _compute_shipping(self):
+        labels = dict(self._fields['address_ship']._description_selection(self.env))
         for line in self:
+            name = False
             if line.address_ship == "倉庫":
-                line.shipping = "白谷運輸"
-            else:
-                line.shipping = ""
+                name = line.storehouse_id.name
+            elif line.address_ship in ("デポ１", "デポ２"):
+                sale_order = self.env['sale.order'].search([('name', '=', line.sale_reference)], limit=1)
+                depot = sale_order.waypoint if line.address_ship == "デポ１" else sale_order.waypoint_2
+                name = depot.name
+            line.shipping = name or labels.get(line.address_ship, "")
             
     def _compute_sales_order(self):
         for line in self:
